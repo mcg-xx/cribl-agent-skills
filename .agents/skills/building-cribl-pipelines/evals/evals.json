@@ -1,0 +1,29 @@
+{
+  "skill_name": "building-cribl-pipelines",
+  "evals": [
+    {
+      "id": "t01",
+      "prompt": "Draft Cribl Stream Function settings to bucket numeric HTTP status codes. The input sometimes omits status or sends it as a string. Those events should pass through unchanged.",
+      "should_trigger": true,
+      "expected_checks": ["Produces an Eval filter that admits valid integer status codes and a value expression for their class", "Uses matching, wrong-type, and missing-field fixtures", "Labels predicted output as expected unless a Cribl preview actually ran"]
+    },
+    {
+      "id": "t02",
+      "prompt": "A Cribl Stream Eval redacted the top-level email but the receiver still sees it in the serialized message. Help fix the Pipeline.",
+      "should_trigger": true,
+      "expected_checks": ["Traces _raw and receiver-specific serialization using a synthetic marker", "Chooses a processing stage covering the requested destination scope", "Checks both the transformed field and outgoing payload before claiming redaction"]
+    },
+    {
+      "id": "t03",
+      "prompt": "The last Function in my Stream Pipeline never adds its field to some otherwise valid events. It works alone in another Pipeline.",
+      "should_trigger": true,
+      "expected_checks": ["Uses a matching and failing sample to identify the first divergent Function", "Checks Function order, filter and upstream Final behavior"]
+    },
+    {
+      "id": "n01",
+      "prompt": "Copy a subset of Cribl Stream events to an archive and keep the original going to its existing receiver.",
+      "should_trigger": false,
+      "expected_checks": ["Selects routing-cribl-stream-data for Route order and cloning"]
+    }
+  ]
+}

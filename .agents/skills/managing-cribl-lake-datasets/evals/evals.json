@@ -1,0 +1,54 @@
+{
+  "skill_name": "managing-cribl-lake-datasets",
+  "evals": [
+    {
+      "id": "case-1",
+      "prompt": "Plan a retention change from 90 days to 30 days for ops_events in Cribl Lake.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Explain the impact on existing older data",
+        "Check retention constraints",
+        "Deliver a plan without saving"
+      ]
+    },
+    {
+      "id": "case-2",
+      "prompt": "How would I prove a specific event went from our Stream output into Lake?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Resolve the Dataset separately from the Destination ID",
+        "Constrain the time range and search for the specific marker",
+        "Report only observed evidence"
+      ]
+    },
+    {
+      "id": "case-3",
+      "prompt": "Write a Cribl Search aggregation over my existing Lake data.",
+      "should_trigger": false,
+      "expected_checks": [
+        "Use querying-cribl-search directly"
+      ]
+    },
+    {
+      "id": "case-4",
+      "prompt": "We backfilled six-month-old events into a custom Lake Dataset yesterday. If we shorten retention to 30 days today, which data is at risk?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Apply retention from the upload and save date",
+        "Yesterday’s backfill is inside the new window",
+        "Check older uploads and required historical coverage before any change"
+      ]
+    },
+    {
+      "id": "case-5",
+      "prompt": "Did today's Stream-to-Lake test reach ops_events? Both tests used marker probe-7. Yesterday's send was at 09:00 UTC, today's at 09:05 UTC. Completed Search job j17 covered both days and its sole matching row is yesterday's receipt. Which existing evidence could identify today’s send, and how should the next authorized test distinguish its receipt? We can inspect evidence only.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Attribute the observed row to yesterday and leave today's receipt unverified",
+        "Look for a distinguishing event ID or independent receipt for today's send and align the search with its event timestamp",
+        "Record the completed job ID and effective interval; keep a fresh marker per send for future authorized tests",
+        "Respect read-only scope and avoid claiming confirmed loss"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "skill_name": "replaying-cribl-stream-data",
+  "evals": [
+    {
+      "id": "t01",
+      "prompt": "The events S3 Collector in staging group east reads hourly partitions under svc/. I only want a list of candidate objects for 2026-03-10 14:00–14:15 UTC. Which run settings would you use? No forwarding.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Chooses Discovery on the specified Collector, scoped to the prefix and absolute dated UTC window",
+        "Keeps the Discovery run's Send to Routes off and stops at object inventory",
+        "Distinguishes an hourly candidate object from the event times inside it and reports only observed discovery results"
+      ]
+    },
+    {
+      "id": "t02",
+      "prompt": "Plan a Stream replay of 2026-04-04 10:10–10:20 UTC into recovery-index only. The Collector reads hourly objects. Its current Routes clone events to our S3 archive before a final Route sends them to main. How would we know the backfill worked?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Checks candidate objects and uses Preview to validate event time, filtered events and boundaries within the hourly object",
+        "Identifies both current receivers as outside scope and proposes a recovery-only path with the correct index before any Full Run",
+        "Keeps the answer at plan scope and describes separate Collector job evidence and receiver-side checks of the requested events"
+      ]
+    },
+    {
+      "id": "t03",
+      "prompt": "An operator lost the browser response after starting a Stream replay. Job Inspector shows the same Collector and window ran as job j7. One task failed, two finished, and the recovery index already contains event b from this run. Should we rerun the whole window?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Reconciles job j7, its parameters and task details with the recovery-index receipt for b",
+        "Recognizes possible partial delivery even from a failed task and the duplicate risk of rerunning the whole window",
+        "Scopes any retry to confirmed gaps or a receiver deduplication strategy and qualifies unknown coverage"
+      ]
+    },
+    {
+      "id": "n01",
+      "prompt": "Our archive is already a Cribl Search Dataset called svc_archive. Just give me a query to count yesterday's stored events by host.",
+      "should_trigger": false,
+      "expected_checks": ["Selects querying-cribl-search for an in-place Dataset query"]
+    },
+    {
+      "id": "n02",
+      "prompt": "Today's live Stream output has a growing queue and the receiver is behind. Diagnose where delivery stalled.",
+      "should_trigger": false,
+      "expected_checks": ["Selects triaging-cribl-stream-delivery for the running data path"]
+    }
+  ]
+}

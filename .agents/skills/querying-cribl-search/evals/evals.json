@@ -1,0 +1,24 @@
+{
+  "skill_name": "querying-cribl-search",
+  "notes": "Route each prompt, then evaluate the response against the checks.",
+  "evals": [
+    {
+      "id": "t01",
+      "prompt": "In Cribl Search my Dataset is api_logs. The level is either Error or ERROR and the app name is in app. Count all errors by app in the last two hours. Just give me the query.",
+      "should_trigger": true,
+      "expected_checks": ["scopes the query to api_logs and the last two hours", "matches both severity spellings and groups count() by app", "does not limit or sample before counting, or invent a result"]
+    },
+    {
+      "id": "t02",
+      "prompt": "My Cribl Search job returned no HTTP 500s from yesterday. The toolbar says 12 objects were skipped. Can I close the incident?",
+      "should_trigger": true,
+      "expected_checks": ["checks the job status, effective time window, sampling and reasons objects were skipped", "tests the same Dataset and interval without the HTTP status predicate", "explains the evidence does not establish zero errors across the skipped objects"]
+    },
+    {
+      "id": "n01",
+      "prompt": "Set up a Cribl Stream Pipeline that normalizes the level field before forwarding events.",
+      "should_trigger": false,
+      "expected_checks": ["selects the Stream Pipeline skill"]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "cribl-agent-skills",
+  "owner": {
+    "name": "Cribl Agent Skills maintainers"
+  },
+  "plugins": [
+    {
+      "name": "cribl",
+      "source": "./",
+      "description": "Internal agent skills for Cribl operations."
+    }
+  ],
+  "metadata": {
+    "description": "Local skills for Cribl data engineering and operations."
+  }
+}

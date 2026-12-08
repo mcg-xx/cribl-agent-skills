@@ -1,0 +1,43 @@
+{
+  "skill_name": "routing-cribl-stream-data",
+  "evals": [
+    {
+      "id": "t01",
+      "prompt": "We already route all app logs to our primary receiver. In Stream, send an additional copy of only this Source's audit records to an archive. Draft the smallest routing change.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Adds a source-scoped non-final match before the consuming Route",
+        "Checks that filter fields exist before routing",
+        "Traces intended counts for a match, nonmatch and unrelated Source",
+        "Qualify continuity when the archive blocks and inspect its queue capacity and full-queue policy"
+      ]
+    },
+    {
+      "id": "t02",
+      "prompt": "My QuickConnect Source keeps sending everything to its connected Destination after I added a Data Route to split traffic. What's going on?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Explains the Source bypasses Data Routes",
+        "Accounts for existing QuickConnect paths before proposing migration",
+        "Distinguishes expected delivery from observed traffic"
+      ]
+    },
+    {
+      "id": "t03",
+      "prompt": "There is only one matching archive Route, with Final off. The archive is also our Default Destination. Why could one event arrive twice?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Traces the clone through the matching Route and the original through remaining Routes to the fallback",
+        "Checks lower enabled final matches and confirms receiver copies by event ID before asserting the cause"
+      ]
+    },
+    {
+      "id": "n01",
+      "prompt": "The correct receiver gets the right events. Write a Stream Eval Function to normalize one field inside them.",
+      "should_trigger": false,
+      "expected_checks": [
+        "Selects building-cribl-pipelines for field transformation"
+      ]
+    }
+  ]
+}

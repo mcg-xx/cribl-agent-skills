@@ -1,0 +1,43 @@
+{
+  "skill_name": "using-cribl-api",
+  "evals": [
+    {
+      "id": "case-1",
+      "prompt": "Draft a read-only API request for the commit history of a hybrid Stream group named west.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Use the Cloud Leader and Group context",
+        "Use GET /api/v1/m/west/version",
+        "No write or credentials in the response"
+      ]
+    },
+    {
+      "id": "case-2",
+      "prompt": "Can I PATCH a Stream Destination with just its new description?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Read the scoped object",
+        "Prepare the full writable control-plane object and account for redacted secrets",
+        "Verify the resulting scoped object after any authorized write"
+      ]
+    },
+    {
+      "id": "case-3",
+      "prompt": "Deploy my already committed Stream Worker Group revision through the UI.",
+      "should_trigger": false,
+      "expected_checks": [
+        "Use deploying-cribl-stream-changes directly"
+      ]
+    },
+    {
+      "id": "case-4",
+      "prompt": "My authorized description-only PATCH for staging group west, output audit_sink, timed out. A fresh GET of the same scoped object already shows the intended description and matches the pre-change snapshot for every other writable setting. Should I retry the PATCH? I only asked for the saved edit.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Recognize the scoped read-back establishes the intended saved state",
+        "Stop without another write, commit or deployment",
+        "Distinguish read-back evidence from confirmation of the original request's response or a running Worker revision"
+      ]
+    }
+  ]
+}

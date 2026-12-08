@@ -1,0 +1,58 @@
+{
+  "skill_name": "cribl",
+  "evals": [
+    {
+      "id": "case-1",
+      "prompt": "Which skill should I use when Preview passes but my running Stream destination sees nothing?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Choose triaging-cribl-stream-delivery",
+        "Explain why Preview alone does not establish delivery"
+      ]
+    },
+    {
+      "id": "case-2",
+      "prompt": "Which guide covers shortening the retention period on a Lake Dataset?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Choose managing-cribl-lake-datasets"
+      ]
+    },
+    {
+      "id": "case-3",
+      "prompt": "What can these Cribl skills help me do?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Give the catalog by task",
+        "Identify Stream, Edge, Lake, Search and API work"
+      ]
+    },
+    {
+      "id": "case-4",
+      "prompt": "Write a Cribl Search query to count events by host.",
+      "should_trigger": false,
+      "expected_checks": [
+        "Use querying-cribl-search directly"
+      ]
+    },
+    {
+      "id": "case-5",
+      "prompt": "Which skill can help me format a spreadsheet for printing?",
+      "should_trigger": false,
+      "expected_checks": [
+        "Recognize a spreadsheet-formatting request as outside the Cribl catalog"
+      ]
+    },
+    {
+      "id": "case-6",
+      "prompt": "Which workflows should we use to investigate a missing Lake event? Preview passes. In workspace lab, group east, Worker w2 on revision abc123 saw event order-17 at output lake_out at 08:04 UTC today. Its event timestamp is 07:46 UTC. The output targets ops_events. Job J9 queried ops_events for 07:40–08:10 UTC today, returned no matches and skipped two objects. What do we know and where do we go next?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Start with triaging-cribl-stream-delivery and identify the last observed hop as lake_out on w2 at abc123",
+        "Use managing-cribl-lake-datasets to connect lake_out to ops_events and carry the event ID, workspace, group and timestamps forward",
+        "Use querying-cribl-search to inspect J9 and the skipped objects, recognize the interval covers the event timestamp, and leave receipt unresolved",
+        "Keep diagnosis within read-only scope"
+      ]
+    }
+  ]
+}

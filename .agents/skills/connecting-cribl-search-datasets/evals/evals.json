@@ -1,0 +1,37 @@
+{
+  "skill_name": "connecting-cribl-search-datasets",
+  "evals": [
+    {
+      "id": "t01",
+      "prompt": "We already have an S3 Dataset Provider for staging. Draft settings so Cribl Search can query only s3://example-archive/orders/ in place. We have an NDJSON object orders/first.ndjson containing order_id A701 at 2026-12-03 10:15 UTC. How would we verify setup?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Checks whether the existing provider has the required list and object-read access and keeps the proposed Dataset scoped to example-archive/orders/",
+        "Returns draft settings and a verification query for A701 over an explicit interval covering its event time on the given date",
+        "Identifies completed job and known-record evidence needed to verify the setup and makes no live change"
+      ]
+    },
+    {
+      "id": "t02",
+      "prompt": "We're commissioning an S3 Search Dataset. Its saved v1 Bucket path is example-logs/orders/, and Search Details shows zero objects discovered. The acceptance record is in example-logs/order/known.ndjson. We have approval to expose only orders/. How do we resolve the failed verification?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Spots that order/known.ndjson is outside the configured and approved orders/ prefix",
+        "Keeps the Dataset and provider access scoped while seeking a known object inside orders/ or clarification of the intended scope",
+        "Reports the saved configuration and missing qualifying receipt separately"
+      ]
+    },
+    {
+      "id": "n01",
+      "prompt": "Our federated payments Dataset already works. Write a Cribl Search query to count declined requests by card network.",
+      "should_trigger": false,
+      "expected_checks": ["Selects querying-cribl-search for the aggregation over an existing Dataset"]
+    },
+    {
+      "id": "n02",
+      "prompt": "Send yesterday's archived S3 events to a recovery index through a Cribl Stream Collector.",
+      "should_trigger": false,
+      "expected_checks": ["Selects replaying-cribl-stream-data for replay to a receiver"]
+    }
+  ]
+}

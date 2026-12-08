@@ -1,0 +1,30 @@
+{
+  "skill_name": "diagnosing-cribl-edge",
+  "notes": "Route each prompt, then evaluate the response against the checks.",
+  "evals": [
+    {
+      "id": "t01",
+      "prompt": "The Leader shows our Cribl Edge Node disconnected at 09:14, but the receiver still shows events. What should I inspect before changing anything?",
+      "should_trigger": true,
+      "expected_checks": ["compares the last heartbeat and host-side process/Leader connection errors with receiver evidence from the same Node and interval", "distinguishes lost Leader connectivity from a stopped data path", "makes no configuration change"]
+    },
+    {
+      "id": "t02",
+      "prompt": "One Linux Edge Node sees /srv/logs/api/out.log in Explore. Our Manual File Monitor searches /srv/logs at depth 0. No fresh lines arrive.",
+      "should_trigger": true,
+      "expected_checks": ["identifies the subdirectory excluded by depth 0", "checks allowlist against the full file path and read access", "suggests a narrowly scoped correction and verification with fresh appended data at Source and receiver"]
+    },
+    {
+      "id": "t03",
+      "prompt": "We committed a change in the parent Fleet but a healthy Node in its Subfleet still shows its previous Config Version. Find out why.",
+      "should_trigger": true,
+      "expected_checks": ["checks actual Fleet assignment and deployed Subfleet version", "distinguishes commit from deployment and node adoption", "does not force a deployment as part of diagnosis"]
+    },
+    {
+      "id": "n01",
+      "prompt": "Write a Cribl Search query to count errors in a Dataset of Edge logs.",
+      "should_trigger": false,
+      "expected_checks": ["selects querying-cribl-search for the Dataset aggregation"]
+    }
+  ]
+}

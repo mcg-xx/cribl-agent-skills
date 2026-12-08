@@ -1,0 +1,61 @@
+{
+  "skill_name": "deploying-cribl-stream-changes",
+  "notes": "Read-only scenarios for skill selection and execution plans.",
+  "evals": [
+    {
+      "id": "t01",
+      "prompt": "Commit only the new parser for the staging Worker Group. The pending Git Changes also show someone else's inputs.yml edit.",
+      "should_trigger": true,
+      "expected_checks": [
+        "inspects the file-level diff and selects only the parser and required dependencies",
+        "uses a group commit, records its revision, and stops before deployment"
+      ]
+    },
+    {
+      "id": "t02",
+      "prompt": "Our Stream deploy API call for group east timed out after the commit succeeded. How do we complete the rollout?",
+      "should_trigger": true,
+      "expected_checks": [
+        "checks the recorded commit, target group configVersion and current deployment state before issuing another write",
+        "targets the same group and exact approved version if a deploy is still needed",
+        "checks individual expected Workers and the runtime behavior"
+      ]
+    },
+    {
+      "id": "t03",
+      "prompt": "Revert yesterday's route in the prod group. A separate destination fix went out afterward and must keep running.",
+      "should_trigger": true,
+      "expected_checks": [
+        "examines the known-good target diff and intervening commits",
+        "restores just the route in a new change when a full-group revert would undo the destination fix",
+        "checks Worker adoption and both affected and unaffected traffic"
+      ]
+    },
+    {
+      "id": "t04",
+      "prompt": "Deploy only today's group parser. There is also a committed but undeployed output change from last week.",
+      "should_trigger": true,
+      "expected_checks": [
+        "compares the proposed revision with the deployed revision",
+        "identifies that selecting parser files for the new commit does not exclude the earlier committed output change from rollout",
+        "resolves scope before deploying"
+      ]
+    },
+    {
+      "id": "n01",
+      "prompt": "My Stream destination shows output but the receiver is empty and the queue is growing. Diagnose delivery.",
+      "should_trigger": false,
+      "expected_checks": [
+        "selects triaging-cribl-stream-delivery"
+      ]
+    },
+    {
+      "id": "n02",
+      "prompt": "Write a Pipeline Function to normalize these JSON timestamps in Cribl Stream.",
+      "should_trigger": false,
+      "expected_checks": [
+        "selects building-cribl-pipelines"
+      ]
+    }
+  ]
+}
