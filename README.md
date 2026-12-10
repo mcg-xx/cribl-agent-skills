@@ -36,5 +36,3 @@ python3 scripts/run_evals.py --output /tmp/cribl-before \
 Omit `--select` to run the full catalog. Each case starts a separate process in a fresh directory containing the agent guides and skills. The runner sends one synthetic request, withholds the rubric, and asks for JSON containing the answer, selected skills, actions taken, and supporting evidence. Use an agent configured for offline cases with access to the staged skills. A custom CLI wrapper can supply the same stdin/stdout interface.
 
 The new output directory contains one scorecard per skill and case. Review each answer alongside its reported actions and evidence. Set `selection_passed` after checking the chosen skills against `should_trigger` and the rubric. Grade each expected check by setting `passed` to `true` or `false`. A successful runner exit means all responses were collected in the requested format. To compare a revision, repeat the same command with the same agent settings and a fresh output directory such as `/tmp/cribl-after`, grade the results, and run `diff -ru /tmp/cribl-before /tmp/cribl-after`.
-
-See the [license](LICENSE) for terms of use.
