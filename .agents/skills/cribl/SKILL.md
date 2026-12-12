@@ -1,26 +1,44 @@
 ---
 name: cribl
-description: Select a Cribl Agent Skill when asked which skill fits, what the pack covers, or where to start on a cross-product Cribl workflow.
+description: Answer “which Cribl skill or guide should I use?” even for a single product. Explain the Cribl catalog, resolve ambiguous goals and coordinate work across products. Use a specialist directly when asked to perform a known task.
 ---
 
 # Choose a Cribl skill
 
-Identify the observable result the user wants. “Dataset” can refer to stored events in Lake or data addressed by a Search query. “Pipeline works” can mean an event passed Preview while the running Worker Group still has a different revision.
+Use this catalog for skill recommendations. Name the matching workflow and the clue that selected it. When asked to do the work, follow the applicable specialist. For unrelated requests, select no Cribl skill.
+
+Identify the observable result the user wants. For “make these logs available in Cribl,” establish where the data should live, who should receive a copy and whether this is historical or ongoing. A bucket name alone leaves all three open.
 
 | If the user needs to… | Load |
 | --- | --- |
-| Parse, enrich, redact or reshape events and check expected output in Preview | [Build a Stream Pipeline](../building-cribl-pipelines/SKILL.md) |
-| Connect a Source to a Destination, change Route order, or choose between Routes and QuickConnect | [Route Stream data](../routing-cribl-stream-data/SKILL.md) |
+| Commission a Stream Source or Destination, frame events or verify a feed’s first receipt | [Onboard Stream data](../onboarding-cribl-stream-data/SKILL.md) |
+| Parse, enrich, redact known fields or profile event reduction in Preview | [Build a Stream Pipeline](../building-cribl-pipelines/SKILL.md) |
+| Connect existing endpoints, change Route order or choose between Routes and QuickConnect | [Route Stream data](../routing-cribl-stream-data/SKILL.md) |
+| Test Guard rulesets, mitigation coverage and repeat scanning at each Destination | [Validate Guard](../validating-cribl-guard/SKILL.md) |
 | Commit, deploy, verify or roll back a Stream Worker Group revision | [Deploy Stream changes](../deploying-cribl-stream-changes/SKILL.md) |
 | Find where events stopped, backed up or disappeared on a running Stream path | [Triage Stream delivery](../triaging-cribl-stream-delivery/SKILL.md) |
-| Identify archived objects, preview their events, or replay a bounded interval with a Stream Collector | [Replay Stream data](../replaying-cribl-stream-data/SKILL.md) |
+| Identify archived objects, replay a bounded interval, or reconcile a missed Stream Collector run | [Replay Stream data](../replaying-cribl-stream-data/SKILL.md) |
+| Enroll Edge Nodes, choose Fleet mappings or stage collection across hosts | [Roll out Edge Fleets](../deploying-cribl-edge-fleets/SKILL.md) |
 | Diagnose collection or Fleet configuration on an Edge Node | [Diagnose Edge](../diagnosing-cribl-edge/SKILL.md) |
-| Write or troubleshoot a Cribl Search query over a Dataset | [Query with Search](../querying-cribl-search/SKILL.md) |
-| Connect an external store to Search and verify its Dataset against a known object | [Connect a Search Dataset](../connecting-cribl-search-datasets/SKILL.md) |
-| Choose a Lake Dataset, change its retention, or check Stream-to-Lake ingestion | [Manage Lake Datasets](../managing-cribl-lake-datasets/SKILL.md) |
-| Select an API server, authenticate or construct a scoped resource request | [Use the Cribl API](../using-cribl-api/SKILL.md) |
+| Query an external store in place and verify its Dataset against a known object | [Connect a federated Search Dataset](../connecting-cribl-search-datasets/SKILL.md) |
+| Store incoming logs through a Search Source, Datatype and Log Dataset rules | [Ingest directly into Search](../ingesting-cribl-search-data/SKILL.md) |
+| Write or troubleshoot KQL, including forwarding or exporting results | [Query with Search](../querying-cribl-search/SKILL.md) |
+| Run a recurring log search and notify a target on matching results | [Schedule Search alerts](../scheduling-cribl-searches/SKILL.md) |
+| Choose a Lake Dataset or Storage Location, change retention, or check Stream or Direct Access ingestion | [Manage Lake Datasets](../managing-cribl-lake-datasets/SKILL.md) |
+| Interpret a Cribl Insights dashboard, flow-map change or alert, or draft an Insights Monitor | [Investigate with Cribl Insights](../investigating-cribl-insights/SKILL.md) |
+| Select an API server, authenticate, scope a resource request or diagnose Cribl MCP access | [Use the Cribl API or MCP](../using-cribl-api/SKILL.md) |
 
-For a skill-selection question, name the skill and the clue that selected it. For a request to do the work, follow the applicable workflow. A deployment might be a later step in wiring a Destination, but a request for a design authorizes a design. When the task falls outside this catalog, use the relevant product and version in the [Cribl documentation](https://docs.cribl.io/).
+A deployment might be a later step in wiring a Destination, but a request for a design authorizes a design. For uncovered Cribl tasks, consult the relevant product and version in the [Cribl documentation](https://docs.cribl.io/).
+
+For tasks using a connected Cribl MCP server, keep the product workflow and use the [MCP tool guide](../using-cribl-api/references/mcp.md) for available operations and evidence. A missing tool can reflect permissions. A draft can be prepared offline.
+
+For platform administration, check [identity and access management](https://docs.cribl.io/iam/) for the applicable permissions or roles model and [FinOps Center](https://docs.cribl.io/billing-licensing/finops-center/) for Organization or Workspace credit usage. For a Pack, identify the product first. A [Search Pack](https://docs.cribl.io/search/packs/) can contain saved searches, Dashboards and their dependencies. A Stream Pack follows the owning Worker Group’s promotion process.
+
+## Choose the data path
+
+For existing S3 objects, use federation to search them where they sit. To deliver a historical slice to a recovery index, plan a bounded Collector replay. To archive incoming events under a retention policy, start with Lake. To parse arriving logs into Search Log Datasets, start with direct Search ingestion. To forward selected query results to Stream, check the query’s `send` target, the receiving Source and downstream copies. Keep a request for analysis read-only.
+
+For alerts, identify what is being evaluated. A scheduled log query, an ingested metric in [Search Monitors](https://docs.cribl.io/search/monitors/) and a platform-health signal in Insights have different triggers and histories.
 
 ## Worked handoff from Stream to Lake
 

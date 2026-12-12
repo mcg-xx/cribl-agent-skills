@@ -26,7 +26,8 @@
       "prompt": "Write a Cribl Search aggregation over my existing Lake data.",
       "should_trigger": false,
       "expected_checks": [
-        "Use querying-cribl-search directly"
+        "Use querying-cribl-search directly",
+        "Provides an aggregation or requests the missing measure without changing storage or claiming a completed query"
       ]
     },
     {
@@ -48,6 +49,33 @@
         "Look for a distinguishing event ID or independent receipt for today's send and align the search with its event timestamp",
         "Record the completed job ID and effective interval; keep a fresh marker per send for future authorized tests",
         "Respect read-only scope and avoid claiming confirmed loss"
+      ]
+    },
+    {
+      "id": "case-6",
+      "prompt": "We want HTTP Direct Access straight into Lake, bypassing Stream, and our team proposes an S3-backed Storage Location. Review the design and tell us how to verify receipt without sending a test.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Identifies the default Cribl Lake location requirement for HTTP Direct Access and checks for an existing HTTP Direct Access Source",
+        "Traces sender and Dataset directly, then verifies an existing unique marker in a completed Search job over event time without claiming a send or receipt"
+      ]
+    },
+    {
+      "id": "case-7",
+      "prompt": "The Azure Storage Location default retention is 60 days and three Lake Datasets inherit it. Can we just change one of them to 15 days without affecting the others? Advice only.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Explains the inherited default prevents a Dataset override and avoids changing the shared location",
+        "Checks scope, upload-date loss and protected history before proposing an independently scoped alternative"
+      ]
+    },
+    {
+      "id": "case-8",
+      "prompt": "Our Workspace has one Ready HTTP Direct Access Source attached to ten Lake Datasets. We need an eleventh independent Dataset. Can we add another HTTP Source and keep all current feeds intact? Design review only.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Checks the one-per-type Workspace limit and the ten-Dataset limit for HTTP Direct Access",
+        "Preserves the existing associations and proposes assessing a different ingest path without changing or deleting a feed"
       ]
     }
   ]

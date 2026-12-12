@@ -9,8 +9,11 @@ Resolve the Workspace or self-hosted Leader, environment, exact Worker Group ID 
 
 ## Before the commit
 
+- Identify who manages the configuration. For read-only [GitOps](https://docs.cribl.io/stream/gitops/) production, review the owning branch and promotion process. Cribl.Cloud does not support Stream’s built-in GitOps mode. If a team uses an external Git workflow, identify the tool applying its changes. For [Terraform](https://docs.cribl.io/cribl-as-code/), review the plan in the owning project. Keep direct edits out of managed resources.
+- For a [Stream Pack](https://docs.cribl.io/stream/packs/), check the target Group, Pack ID, installed version, local changes and external references. Compare the effective candidate with the deployed Pack. Check what the export mode includes and how the target supplies secrets. A [Search Pack](https://docs.cribl.io/search/packs/) containing saved searches and Dashboards belongs to Search and has no Stream Worker Group deployment.
 - Record the group's currently deployed revision, expected Worker Nodes and their config versions. Save the pre-change resource or identify its known-good revision in group history. Include any existing uncommitted edits in a protected local copy before overwriting them.
-- Read the pending diff **and** changes already committed since the deployed revision. A group deployment can put both sets into service. Exclude unrelated files from a selective commit. If two edits share a file or a prior commit would ship unrelated work, resolve the scope with its owner before deploying.
+- Read the pending diff **and** changes already committed since the deployed revision. A group deployment can put both sets into service. Resolve unrelated work in that delta before deploying.
+- For a selective commit, list the changed object’s references and check each against the target revision. A parser that uses a new lookup needs the lookup file and any required definition in the same reviewed change. Exclude dependencies already present and unrelated files. If a required file also contains unrelated edits or a dependency is outside the authorized scope, resolve that before committing. A successful Preview against a working copy can rely on uncommitted files.
 - For a data-path change, preview representative sanitized events and record the expected output, including an event that should follow the old path. Define what you can observe at the receiver after rollout. [Data Preview](https://docs.cribl.io/stream/data-preview/)
 
 ## Commit and deploy

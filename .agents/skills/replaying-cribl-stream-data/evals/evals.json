@@ -35,13 +35,22 @@
       "id": "n01",
       "prompt": "Our archive is already a Cribl Search Dataset called svc_archive. Just give me a query to count yesterday's stored events by host.",
       "should_trigger": false,
-      "expected_checks": ["Selects querying-cribl-search for an in-place Dataset query"]
+      "expected_checks": ["Selects querying-cribl-search for an in-place Dataset query", "Counts by host in svc_archive over the previous calendar day without triggering replay"]
     },
     {
       "id": "n02",
       "prompt": "Today's live Stream output has a growing queue and the receiver is behind. Diagnose where delivery stalled.",
       "should_trigger": false,
-      "expected_checks": ["Selects triaging-cribl-stream-delivery for the running data path"]
+      "expected_checks": ["Selects triaging-cribl-stream-delivery for the running data path", "Checks the output and receiver in a common interval and leaves loss open pending drop or reconciliation evidence"]
+    },
+    {
+      "id": "t04",
+      "prompt": "Our recurring Cribl Stream Database Collector tracks order_no. After a restart its saved state is 815. Receiver records exist only through 810. The scheduled job has Resume missed runs enabled. Should we reset it to 810 now?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Checks resumed or pending jobs and the tracking column against actual source and receiver IDs",
+        "Distinguishes a read checkpoint from delivery and avoids an unscoped reset or overlapping replay"
+      ]
     }
   ]
 }

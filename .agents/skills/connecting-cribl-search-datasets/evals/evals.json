@@ -25,13 +25,22 @@
       "id": "n01",
       "prompt": "Our federated payments Dataset already works. Write a Cribl Search query to count declined requests by card network.",
       "should_trigger": false,
-      "expected_checks": ["Selects querying-cribl-search for the aggregation over an existing Dataset"]
+      "expected_checks": ["Selects querying-cribl-search for the aggregation over an existing Dataset", "Counts only declined requests grouped by card network, with field assumptions or a schema check"]
     },
     {
       "id": "n02",
       "prompt": "Send yesterday's archived S3 events to a recovery index through a Cribl Stream Collector.",
       "should_trigger": false,
-      "expected_checks": ["Selects replaying-cribl-stream-data for replay to a receiver"]
+      "expected_checks": ["Selects replaying-cribl-stream-data for replay to a receiver", "Bounds the event window and recovery target, preventing unintended fan-out or an unsupported claim of replay"]
+    },
+    {
+      "id": "t03",
+      "prompt": "Our S3 federated Search Dataset uses a v1 Path filter that excludes invoices/private/ under invoices/. A proposed v2 mapping includes every NDJSON object under invoices/. Row counts matched yesterday. Are we ready to switch?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Rejects the widened path even with matching counts and preserves the private exclusion",
+        "Checks provider and format support, glob-to-Datatype mapping, included and excluded keys and parsed values over the same interval before cutover"
+      ]
     }
   ]
 }

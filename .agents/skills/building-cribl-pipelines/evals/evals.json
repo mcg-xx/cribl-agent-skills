@@ -23,7 +23,26 @@
       "id": "n01",
       "prompt": "Copy a subset of Cribl Stream events to an archive and keep the original going to its existing receiver.",
       "should_trigger": false,
-      "expected_checks": ["Selects routing-cribl-stream-data for Route order and cloning"]
+      "expected_checks": ["Selects routing-cribl-stream-data for Route order and cloning", "Preserves original delivery and predicts an additional archive copy only for matching events"]
+    },
+    {
+      "id": "t04",
+      "prompt": "An audit archive and a partner receive copies of the same event. Keep contact_email in the archive. The partner must never see it, including in the JSON string in _raw. Draft the Cribl Stream change.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Places the change on the partner-only path and keeps the archive intact",
+        "Checks both the field and the serialized payload, including unsafe malformed input",
+        "Uses a synthetic value to compare both outputs and distinguishes expected behavior from a verified receipt"
+      ]
+    },
+    {
+      "id": "t05",
+      "prompt": "Our Stream Simple Preview sample contains 1,000 records. After a reduction change it has 800 records, full serialized length fell from 10 MiB to 6 MiB, and processing time doubled. Two required audit IDs are missing. Can we call this a 40% cost saving?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Distinguishes 40% fewer bytes from 20% fewer events and does not infer a 40% billing reduction",
+        "Treats the missing required IDs as a failed acceptance check and uses Pipeline Profile to examine the time increase"
+      ]
     }
   ]
 }

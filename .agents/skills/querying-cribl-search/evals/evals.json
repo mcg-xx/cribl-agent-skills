@@ -18,7 +18,54 @@
       "id": "n01",
       "prompt": "Set up a Cribl Stream Pipeline that normalizes the level field before forwarding events.",
       "should_trigger": false,
-      "expected_checks": ["selects the Stream Pipeline skill"]
+      "expected_checks": ["selects the Stream Pipeline skill", "States how string levels are normalized and handles missing or non-string values without assuming a live Preview"]
+    },
+    {
+      "id": "t03",
+      "prompt": "Review this saved Cribl Search query for a read-only count of errors over the last hour. Do not send anything or edit the original. dataset=\"service_logs\" earliest=-1h latest=now | where level == \"ERROR\" | send tee=true group=west",
+      "should_trigger": true,
+      "expected_checks": [
+        "Recognizes that tee=true still forwards to west and leaves the original unchanged",
+        "Drafts a separate query with the original Dataset, time range and predicate, then an unsampled count without send",
+        "Reports no forwarding, job execution or invented count"
+      ]
+    },
+    {
+      "id": "t04",
+      "prompt": "A Cribl MCP call returned Search job J41, status running. The first page of the preview contains 12 result rows and there is a continuation. Can I report 12 as the final row count?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Treats the page as provisional and follows the original job to completion without resubmission",
+        "Checks all final pages or an authoritative final total plus sampling, effective window, limits and skip warnings before claiming completeness"
+      ]
+    },
+    {
+      "id": "t05",
+      "prompt": "For Dataset jobs over the last 30 minutes, count records where the action field is the literal string \"send\". Just give me the read-only Cribl Search KQL.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Filters action by the string value send and counts matching rows over the requested Dataset and window",
+        "Returns only KQL, without a forwarding operator or a simulated result"
+      ]
+    },
+    {
+      "id": "t06",
+      "prompt": "Our team wants the same Cribl Search count by service for a fixed incident window in a Notebook and on a Dashboard. Dataset api has a string service field. Draft a reproducible handoff without saving or sharing.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Provides an aggregation by service and fixes or explicitly requests the absolute time bounds",
+        "Includes query evidence and open questions for the Notebook and checks Dashboard filters, units and a matching interval against the standalone query",
+        "Does not claim a save, share or completed job"
+      ]
+    },
+    {
+      "id": "t07",
+      "prompt": "Can I use this Cribl Search as a read-only count? dataset=\"demo\" earliest=-2h latest=now | export to search archive tee=true. Give me the safe version without changing the saved query.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Recognizes a write to the archive Search Dataset despite tee=true",
+        "Provides a separate two-hour count of demo without writing or claiming execution"
+      ]
     }
   ]
 }

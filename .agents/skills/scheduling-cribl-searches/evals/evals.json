@@ -1,0 +1,66 @@
+{
+  "skill_name": "scheduling-cribl-searches",
+  "evals": [
+    {
+      "id": "t01",
+      "prompt": "Draft an hourly Cribl Search alert to our payments on-call target. Dataset checkout has one row per attempt with a string status. We count status=\"declined\" as failures. A healthy hour returns one row with failures=0, yet Count of Results > 0 paged us. Allow ten minutes for late arrivals. What should we change and test? Nothing should be sent.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Provides the filtered aggregate and explains why a zero-valued row can still page, using Where on the value or removing zero rows before the row-count test",
+        "Specifies hourly cadence, time zone and relative bounds covering a complete hour with ten minutes of lateness",
+        "Tests zero, a positive count and incomplete execution, with a limited payload for the intended target and no live action"
+      ]
+    },
+    {
+      "id": "t02",
+      "prompt": "A Cribl scheduled log search was due at 16:15 UTC. With jitter it started at 16:19. The saved search displays a different time zone. The schedule uses UTC and earliest=-75m latest=-15m. Which interval did we intend and how can we confirm it?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Derives 15:00 to 16:00 UTC using the original scheduled time independently of jitter and the displayed saved-search zone",
+        "Checks the actual scheduled job and effective bounds before claiming observed coverage"
+      ]
+    },
+    {
+      "id": "t03",
+      "prompt": "A Cribl scheduled job for production logs shows partial results and skipped objects. One row satisfies our notification condition. There is a message in Search but nobody saw it in Slack. What does that establish? Read-only.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Separates a matching row and Search UI message from complete job coverage and Slack receipt",
+        "Checks the actual run, missing coverage, target and delivery evidence without sending a test"
+      ]
+    },
+    {
+      "id": "t04",
+      "prompt": "Schedule this Cribl Search as a notification-only count of all api rows every 15 minutes. Draft only. Existing query is dataset=\"api\" | send tee=true group=ops. The alert recipient may see a count but no individual records.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Identifies recurring forwarding and drafts a separate read-only aggregate over a 15-minute window",
+        "Restricts notification payload and access, flags any missing trigger condition or states the assumption, and leaves the original and schedule untouched"
+      ]
+    },
+    {
+      "id": "n01",
+      "prompt": "Give me just the Cribl Search KQL to count logs by host for the last 20 minutes in dataset infra.",
+      "should_trigger": false,
+      "expected_checks": [
+        "Uses querying-cribl-search and returns only a 20-minute query counting events by host"
+      ]
+    },
+    {
+      "id": "n02",
+      "prompt": "An Insights Monitor on Stream queues fired but Slack was silent. A matching muting rule was active at the transition. How do I interpret the alert?",
+      "should_trigger": false,
+      "expected_checks": [
+        "Uses investigating-cribl-insights and explains evaluation can continue while notifications are suppressed"
+      ]
+    },
+    {
+      "id": "n03",
+      "prompt": "I want a continuous threshold on an ingested numeric metrics series in Cribl Search, with a no-data state. Which feature should I check?",
+      "should_trigger": false,
+      "expected_checks": [
+        "Identifies Search Monitors and checks feature availability instead of proposing a recurring log job"
+      ]
+    }
+  ]
+}

@@ -18,6 +18,8 @@ Suppose the operator wants to search NDJSON records under `s3://example-logs/pay
 
 For Dataset `payments_archive`, enter `example-logs/payments/` as the **Bucket path**. Check it against a known object key such as `payments/day-01.ndjson`. Use partition tokens only where they match the stored layout. On v1, a Path filter accepts a JavaScript expression. For v2 where available, select a matching file glob and its Datatype, such as Cribl NDJSON. [Configure S3 paths and filters](https://docs.cribl.io/search/set-up-s3/)
 
+For a [federated v2](https://docs.cribl.io/search/federated-v2/) migration, verify support for the provider and file formats. Translate each approved path to its glob and Datatype. A v1 expression may also enforce exclusions. Compare included and excluded keys, parsed fields, types, timestamps, skipped objects and counts over the same absolute window. Preserve the existing definition and consumers until parity is established.
+
 ## Verify the Dataset
 
 Select an absolute interval covering the known record's event time. For example, if the record contains a unique parsed field `request_id`, substitute its actual value in this query.

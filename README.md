@@ -4,7 +4,17 @@
 
 # Cribl Agent Skills
 
-A local skill pack for agents working with Cribl Stream, Edge, Search and Lake. Start with a task such as “find where events stop between this Source and its Destination” or “write a Search query for errors by service over the last hour.” The [skill catalog](.agents/skills/cribl/SKILL.md) maps each workflow to its instructions and Cribl documentation.
+A local skill pack for agents working with Cribl Stream, Edge, Search, Lake, Insights and Guard. The [skill catalog](.agents/skills/cribl/SKILL.md) maps tasks to instructions, examples and Cribl documentation. Start with the outcome you need and include a redacted sample or the observations you already have.
+
+| Example request | Starting point |
+| --- | --- |
+| Keep a stack trace in one event and verify its first delivery. | [Onboard a Stream feed](.agents/skills/onboarding-cribl-stream-data/SKILL.md) |
+| Explain why newly ingested logs landed in `main`. | [Ingest logs into Search](.agents/skills/ingesting-cribl-search-data/SKILL.md) |
+| Pilot Windows Event Logs collection while keeping Linux hosts unchanged. | [Roll out Edge Fleets](.agents/skills/deploying-cribl-edge-fleets/SKILL.md) |
+| Alert hourly on a positive failure count without attaching event data. | [Schedule a Search notification](.agents/skills/scheduling-cribl-searches/SKILL.md) |
+| Check whether a partner receives a sensitive value inside `_raw`. | [Validate Guard coverage](.agents/skills/validating-cribl-guard/SKILL.md) |
+
+For platform health and notification investigations, see [Cribl Insights capabilities and evaluation](CRIBL_INSIGHTS.md). For clients connected to Cribl, see [MCP access and evidence](.agents/skills/using-cribl-api/references/mcp.md).
 
 ## Use the pack
 
@@ -24,6 +34,8 @@ Set `CRIBL_API_BASE_URL` to the server selected for your target resource in the 
 The [agent guide](AGENTS.md) explains how to report validation, rollout and delivery evidence.
 
 ## Evaluate a change
+
+Run `python3 -B -m unittest discover -s tests -v` to check catalog coverage, internal links, evaluation inputs and the runner without a connected agent. See the [offline evaluation](EVALUATION.md) for behavioral findings and limitations.
 
 Use the [eval runner](scripts/run_evals.py) with Python 3 and an agent CLI that reads its prompt from stdin and writes its final response to stdout. For example, with Codex configured locally, run the API cases and a related Worker Group deployment case from the project root.
 

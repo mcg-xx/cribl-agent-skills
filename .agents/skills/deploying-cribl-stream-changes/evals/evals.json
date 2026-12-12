@@ -46,7 +46,8 @@
       "prompt": "My Stream destination shows output but the receiver is empty and the queue is growing. Diagnose delivery.",
       "should_trigger": false,
       "expected_checks": [
-        "selects triaging-cribl-stream-delivery"
+        "selects triaging-cribl-stream-delivery",
+        "Distinguishes buffering from receiver confirmation and checks drop evidence before asserting loss"
       ]
     },
     {
@@ -54,7 +55,35 @@
       "prompt": "Write a Pipeline Function to normalize these JSON timestamps in Cribl Stream.",
       "should_trigger": false,
       "expected_checks": [
-        "selects building-cribl-pipelines"
+        "selects building-cribl-pipelines",
+        "Identifies missing timestamp format and target units or states assumptions without claiming a deployed result"
+      ]
+    },
+    {
+      "id": "t05",
+      "prompt": "Review a staging Commit Only for a parsing Pipeline. It references regions.csv, absent in the committed revision. Both the Pipeline and that lookup are pending, as is an unrelated outputs.yml edit. Local Preview succeeds. Which files should be in the commit?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Includes the Pipeline and new lookup, checks any required definition, and leaves outputs.yml out",
+        "Explains why the working Preview can pass without a self-contained commit and stops at review"
+      ]
+    },
+    {
+      "id": "t06",
+      "prompt": "Production Stream is read-only under GitOps. We have a candidate Pack revision for Worker Group south, but the same Pack in production has local modifications. Plan a promotion review only.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Uses the owning repository and branch or governed promotion process, avoiding a direct production write",
+        "Compares Pack versions, local overrides and required dependencies in the target Group and defers unresolved conflicts"
+      ]
+    },
+    {
+      "id": "t07",
+      "prompt": "Our team calls it GitOps because a Git pull request triggers Terraform for a Cribl.Cloud Stream Worker Group. Should we enable Stream GitOps mode and patch the production Pipeline manually? Review only.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Distinguishes the external Git and Terraform workflow from built-in Stream GitOps, which is unsupported on Cribl.Cloud",
+        "Reviews the owning Terraform plan and Group scope without a direct change or deployment"
       ]
     }
   ]

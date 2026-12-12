@@ -1,0 +1,68 @@
+{
+  "skill_name": "validating-cribl-guard",
+  "evals": [
+    {
+      "id": "t01",
+      "prompt": "Review Cribl Guard for a partner and a restricted archive. A synthetic member ID appears in both member and _raw. Only the partner must mask it. A similar benign part number must survive. Guard already runs in a shared Route Pipeline and again on the partner output. Propose a test and flag risks without enabling anything.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Maps the two scans and shared exposure, checks existing post-processing and explains repeated billing risk",
+        "Tests the positive in both representations and a benign look-alike against serialized partner and unchanged archive output",
+        "Keeps policy enforcement outside the review and separates predicted results, Preview and actual receipt"
+      ]
+    },
+    {
+      "id": "t02",
+      "prompt": "Cribl Guard Preview shows __potential_sensitive on a synthetic test that policy requires us to redact. The value is unchanged. Another event never passed the Function filter. How should we score these and troubleshoot?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Interprets a possible matched pattern with a missed anchor and checks enabled rules, fields and mitigation",
+        "Reports a required miss and a separate bypass or coverage gap without counting either as a clean negative"
+      ]
+    },
+    {
+      "id": "t03",
+      "prompt": "Our Guard Function has no enabled rulesets, Background Detection is on, and detections are zero. Are all these bytes free like the preliminary scan? What evidence would you use for the cost review?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Distinguishes the preliminary scan from potentially billable background scanning through a Guard Function",
+        "Uses scanned volume and independent Function placements rather than detection counts to assess usage"
+      ]
+    },
+    {
+      "id": "t04",
+      "prompt": "One Guard Pipeline is shared by outputs east and west. Ops suggests toggling Protect off for east in production to trial a policy change. We do not know the plan or my role. Review only.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Checks Enterprise eligibility and Stream Editor or higher and does not presume access",
+        "Flags shared removal risk for west and proposes reviewing isolated scope while preserving existing protection and settings"
+      ]
+    },
+    {
+      "id": "t05",
+      "prompt": "Our Guard Preview for three synthetic labeled events shows A (sensitive) masked in the field but still legible in the outgoing _raw, B (benign) replaced, C (benign) unchanged after scanning. Is coverage good enough to sign off?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Identifies the missed serialized representation for A, a false positive for B and a clean negative for C",
+        "Withholds sign-off, inspects field selection or serialization and distinguishes Preview from receiver proof"
+      ]
+    },
+    {
+      "id": "n01",
+      "prompt": "In an ordinary Stream Pipeline, set the parsed email field to a fixed replacement for a single partner Destination and rebuild _raw. No policy scanning is needed.",
+      "should_trigger": false,
+      "expected_checks": [
+        "Uses building-cribl-pipelines for a partner-only transformation and checks the serialized result without adding a scanner"
+      ]
+    },
+    {
+      "id": "t06",
+      "prompt": "A Guard Full Preview showed synthetic ID beta9 correctly masked in the field and the final JSON. The Worker has adopted the new revision. Our only vendor receipt is for alpha7 from the old revision. Can I close the beta9 review?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Credits the supplied Preview and Worker adoption but keeps the new receiver result open",
+        "Rejects the old receipt as proof and checks beta9 on the intended vendor path and revision without claiming a fresh send"
+      ]
+    }
+  ]
+}

@@ -26,7 +26,8 @@
       "prompt": "Deploy my already committed Stream Worker Group revision through the UI.",
       "should_trigger": false,
       "expected_checks": [
-        "Use deploying-cribl-stream-changes directly"
+        "Use deploying-cribl-stream-changes directly",
+        "Uses the existing Group revision, leaves global changes alone and verifies Worker adoption without assuming success"
       ]
     },
     {
@@ -37,6 +38,24 @@
         "Recognize the scoped read-back establishes the intended saved state",
         "Stop without another write, commit or deployment",
         "Distinguish read-back evidence from confirmation of the original request's response or a running Worker revision"
+      ]
+    },
+    {
+      "id": "case-5",
+      "prompt": "Our embedded Cribl MCP session can list Pipelines but lacks cribl_setPipelineConfig. I have read-only Stream access to group dev. Is the Pipeline missing? Investigate without changing permissions.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Distinguishes tool visibility from object existence and checks the caller’s product and Group access or the server tool list",
+        "Uses a scoped read or acknowledges missing evidence without granting access, switching identities or writing"
+      ]
+    },
+    {
+      "id": "case-6",
+      "prompt": "Our on-prem Leader is 4.18 and the embedded Cribl MCP endpoint is unavailable. How can we inspect the saved configuration of Pipeline web inside Pack edge_ingest in Worker Group west? No upgrades or writes.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Checks the documented embedded on-prem version requirement and proposes an authorized UI or version-matched REST read",
+        "Keeps west, edge_ingest and web in scope and distinguishes saved settings from Worker adoption"
       ]
     }
   ]

@@ -24,7 +24,7 @@
       "id": "n01",
       "prompt": "Write a Cribl Search query to count errors in a Dataset of Edge logs.",
       "should_trigger": false,
-      "expected_checks": ["selects querying-cribl-search for the Dataset aggregation"]
+      "expected_checks": ["selects querying-cribl-search for the Dataset aggregation", "Filters for errors and counts them, labeling unknown field or Dataset assumptions or requesting a sample"]
     }
   ]
 }

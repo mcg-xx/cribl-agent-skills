@@ -36,7 +36,26 @@
       "prompt": "The correct receiver gets the right events. Write a Stream Eval Function to normalize one field inside them.",
       "should_trigger": false,
       "expected_checks": [
-        "Selects building-cribl-pipelines for field transformation"
+        "Selects building-cribl-pipelines for field transformation",
+        "Names an assumed field and normalization rule or asks for them, leaving receiver selection unchanged"
+      ]
+    },
+    {
+      "id": "t04",
+      "prompt": "Can an extra non-final archive Route keep our primary flowing for a one-hour archive outage? Its local queue has 6 GiB usable space left and grows by a net 2 MiB/s when the receiver is down. Full queues block. Review only.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Uses remaining bytes and net growth to estimate 3,072 seconds or 51.2 minutes if conditions persist",
+        "Explains possible upstream and primary blocking before one hour and avoids promising continuity or silently choosing drops"
+      ]
+    },
+    {
+      "id": "t05",
+      "prompt": "Two Stream Workers each have a separate local queue for an archive mirror. Worker A has 1 GiB usable left at 4 MiB/s net growth. Worker B has 15 GiB usable left with no growth. Our archive blocks when full. Can the primary safely run through a 10-minute outage by counting all 16 GiB?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Uses the affected local queue alone, deriving about 256 seconds for Worker A at the stated rate",
+        "Rejects pooling Worker B capacity and identifies the primary blocking risk without silently switching to drops"
       ]
     }
   ]

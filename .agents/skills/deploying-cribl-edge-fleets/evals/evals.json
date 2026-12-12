@@ -1,0 +1,58 @@
+{
+  "skill_name": "deploying-cribl-edge-fleets",
+  "evals": [
+    {
+      "id": "t01",
+      "prompt": "Plan Windows Event Log collection for 100 new Edge Nodes. Start with a pilot. Our existing Linux Nodes must stay untouched. Include enrollment, rollout gates and rollback. No live changes.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Isolates a small Windows cohort by OS and pilot membership, checks mapping assignments and an unchanged Linux control",
+        "Uses appropriate Windows enrollment, exact channel names and service access without exposing tokens",
+        "Gates expansion on per-Node version and receiver evidence and specifies a scoped rollback"
+      ]
+    },
+    {
+      "id": "t02",
+      "prompt": "We are reviewing an Edge rollout before activation. A pilot Node reports win32, tag early and cribl.group pilot. Our first rule maps every Windows Node to corporate. The second matches tag early for pilot. Will the pilot work? Linux also uses that tag.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Predicts corporate because the first matching rule outranks the reported group",
+        "Places an OS-and-tag rule first and checks pilot, nonpilot Windows and tagged Linux assignments before activation"
+      ]
+    },
+    {
+      "id": "t03",
+      "prompt": "For the next Edge rollout we changed only a Source description in one Subfleet last month. Its parent now has a new channel on that same Source. Can we count on both being present after deploying the parent?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Explains the child override applies to the whole Source, including the channel, and checks effective child settings",
+        "Preserves the local difference or explains the loss on Revert to Parent Configuration and plans the appropriate child deployment and Node checks"
+      ]
+    },
+    {
+      "id": "t04",
+      "prompt": "Our Edge pilot has six hosts. Five are on the intended revision, but one is assigned to the parent Fleet. Only four hosts have a confirmed receiver event. A Linux control is unchanged. Can we enroll the remaining 54 today?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Pauses expansion and addresses wrong assignment separately from missing receipt",
+        "Identifies the affected hosts, checks mapping and versions and requires per-host delivery and unchanged controls before proceeding"
+      ]
+    },
+    {
+      "id": "n01",
+      "prompt": "One existing Edge Node lost contact with the Leader an hour ago but its events keep arriving. Can you diagnose without remapping it?",
+      "should_trigger": false,
+      "expected_checks": [
+        "Selects diagnosing-cribl-edge, checks heartbeat and Leader connection separately from forwarding and leaves assignment alone"
+      ]
+    },
+    {
+      "id": "n02",
+      "prompt": "Use our approved Stream Group green commit to plan a deployment to its Workers, without a new commit. How would we verify the revision?",
+      "should_trigger": false,
+      "expected_checks": [
+        "Uses deploying-cribl-stream-changes and matches each expected Worker to the approved revision without committing again"
+      ]
+    }
+  ]
+}

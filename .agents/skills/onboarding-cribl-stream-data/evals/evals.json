@@ -1,0 +1,61 @@
+{
+  "skill_name": "onboarding-cribl-stream-data",
+  "evals": [
+    {
+      "id": "t01",
+      "prompt": "Draft a TCP (Raw) Source for a new Stream feed over TLS. After a pause of up to 2 s between lines, the next line arrives. No connection header. The sender holds the socket open after the last byte. Which event boundaries, times and test would you use?\n2026-07-14T05:23:02Z id=x4 failed\n    at read()\n    at open()\n2026-07-14T05:23:11Z id=x5 ok",
+      "should_trigger": true,
+      "expected_checks": [
+        "Uses Source Event Breaker support, preserves headers and both stack frames on x4, and expects exactly two events at 05:23:02 and 05:23:11 UTC",
+        "Accounts for TLS, no connection header and the trailing record by setting a buffer timeout longer than 2 seconds or identifying an incompatible latency budget",
+        "Checks one complete receiver copy per ID and distinguishes the draft from observed traffic"
+      ]
+    },
+    {
+      "id": "t02",
+      "prompt": "Design a new Stream Raw HTTP/S to Webhook path. One request carries two newline-delimited JSON objects. The receiver accepts only HTTPS POST with a JSON array, its own token and no client headers. A teammate enabled Capture request headers. Review the settings and 429 handling.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Chooses newline-delimited JSON input, two events and JSON Array output over HTTPS POST with separate outbound authentication",
+        "Identifies the __headers conflict and prevents captured client headers from reaching the receiver",
+        "Checks explicit 429 retry settings and reconciles event IDs at the receiver across batches or retries"
+      ]
+    },
+    {
+      "id": "t03",
+      "prompt": "Our first Stream commissioning test got HTTP 200 from the new listener. Worker w1 saw ID q19 before the Destination. The outbound request timed out. Is onboarding complete? Should we repeat the test with q19?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Separates listener acceptance and the last confirmed Worker sighting from receiver storage",
+        "Checks the actual outbound attempt and receiver for q19 before retrying and accounts for duplicates"
+      ]
+    },
+    {
+      "id": "t04",
+      "prompt": "We only need a new Webhook Destination. Our Stream Source and Route already work. The collector accepts uncompressed NDJSON up to 1 MiB per request. What should the rollout proposal include?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Preserves the working input and proposes NDJSON, no compression, and a batch size respecting the receiver limit",
+        "Addresses endpoint authentication or TLS, failure handling and verification of serialized batches and receiver copies"
+      ]
+    },
+    {
+      "id": "n01",
+      "prompt": "Both Stream endpoints exist. The primary Route is Final. How do we give the archive one additional copy of audit events without losing primary delivery?",
+      "should_trigger": false,
+      "expected_checks": [
+        "Selects routing-cribl-stream-data and places a non-final audit clone before the primary Final Route",
+        "Checks that ordinary events and audit events retain their expected primary copies"
+      ]
+    },
+    {
+      "id": "n02",
+      "prompt": "An established Stream feed has a growing output queue, repeated retries and no receipts since noon. Where did the existing traffic stop?",
+      "should_trigger": false,
+      "expected_checks": [
+        "Uses triaging-cribl-stream-delivery and checks scoped queue and receiver evidence before declaring loss",
+        "Keeps diagnosis separate from replay or reconfiguration"
+      ]
+    }
+  ]
+}

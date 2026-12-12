@@ -5,7 +5,7 @@ description: Diagnose a disconnected Cribl Edge Node, a Fleet configuration mism
 
 # Diagnose Cribl Edge
 
-Start with the affected Fleet or Subfleet, Edge Node ID or hostname, Edge version and OS, Source and expected Destination, and time the symptom began. Use the same time interval when comparing a healthy peer. For a mapped Node, its actual Fleet determines which configuration bundle it receives. [Edge Nodes](https://docs.cribl.io/edge/edge-nodes/)
+Start with the affected Fleet or Subfleet, Edge Node ID or hostname, Edge version and OS, Source and expected Destination, and time the symptom began. Use the same time interval when comparing a healthy peer. For a mapped Node, its actual Fleet determines which configuration bundle it receives. Check which rule matched its reported facts and whether a local override masks an inherited change. [Edge Nodes](https://docs.cribl.io/edge/edge-nodes/) · [Fleet inheritance](https://docs.cribl.io/edge/fleet-inheritance/)
 
 | Observation | Next check |
 | --- | --- |

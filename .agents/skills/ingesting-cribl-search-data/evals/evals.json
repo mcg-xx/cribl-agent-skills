@@ -1,0 +1,70 @@
+{
+  "skill_name": "ingesting-cribl-search-data",
+  "evals": [
+    {
+      "id": "t01",
+      "prompt": "In Search, enabled Log Dataset rules in order send all http_raw:shop events to retail, then http_raw:shop with service=payments to cards. Parsed event a31 has that Source and service. Event b32 is from tcp:misc. There are no other rules or inbound Dataset fields. Where would these go? Show how to check both test_id values and correct future routing only.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Predicts a31 in retail due to first match, b32 in main with _dataset_reason no_rules_matched",
+        "Proposes the scoped payments rule above the general shop rule and distinguishes new arrivals from historical records",
+        "Provides bounded verification by ID in candidate Datasets using completed unsampled jobs without claiming observed matches"
+      ]
+    },
+    {
+      "id": "t02",
+      "prompt": "Design direct Search ingestion of 120 GB/day raw JSON logs over HTTP in an empty Cloud Workspace. Allow 40% growth, keep 45 days, and send parsed service=billing to bills. The feed is uncategorized by Auto-Datatyping. What settings and proof would you propose?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Sizes for at least 168 GB/day uncompressed, checks engine readiness and gives the Log Dataset 45-day retention",
+        "Specifies a Search HTTP Source with TLS and token reference, and chooses a v2 Datatype using input fields before relying on service",
+        "Gives a billing rule after parsing and checks a known ID in a completed job separately from sampled Live Data"
+      ]
+    },
+    {
+      "id": "t03",
+      "prompt": "Two freshly ingested Search logs turned up in main. One has _dataset_reason=\"invalid_dataset_matched (old_ops)\" and another has \"invalid_dataset_provided\". Should we move the catch-all rule up?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Checks the first rule’s invalid or removed old_ops target and the second sender’s supplied dataset value separately",
+        "Avoids a blanket reordering and verifies the intended targets with fresh records after a scoped fix"
+      ]
+    },
+    {
+      "id": "t04",
+      "prompt": "In a Cribl Search Source sample, g1 has kind=debug. The first enabled Log Dataset rule drops all parsed debug events, then a catch-all sends to team. I cannot find g1 in the sampled output. Was g1 lost? Should I resend?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Explains that a matching Drop terminates processing and bypasses team and main",
+        "Checks parsing and effective rule match, treats sampled absence as inconclusive and avoids immediate resend"
+      ]
+    },
+    {
+      "id": "t05",
+      "prompt": "Our direct Search Log Dataset expects timestamps no older than 1 day. A test log was ingested today with a parsed timestamp 8 days old. The search over the original hour is empty. What should we check?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Identifies possible reset of _time to ingestion time and preservation in _original_time",
+        "Checks the marker around ingestion as well as original event time without claiming loss"
+      ]
+    },
+    {
+      "id": "n01",
+      "prompt": "Keep our historical data under S3 audit/sales/ and query it there from Cribl Search. Which connection and first test do we need?",
+      "should_trigger": false,
+      "expected_checks": [
+        "Uses connecting-cribl-search-datasets for a scoped federated Dataset and provider, leaving objects in place",
+        "Checks a known in-prefix object and record with an appropriate search window"
+      ]
+    },
+    {
+      "id": "n02",
+      "prompt": "An HTTP sender should archive straight into Cribl Lake with a 90-day retention policy, bypassing Stream. Which path and storage constraints apply?",
+      "should_trigger": false,
+      "expected_checks": [
+        "Uses managing-cribl-lake-datasets and checks HTTP Direct Access eligibility and the default Cribl Lake location",
+        "Checks effective retention without provisioning a Search engine"
+      ]
+    }
+  ]
+}

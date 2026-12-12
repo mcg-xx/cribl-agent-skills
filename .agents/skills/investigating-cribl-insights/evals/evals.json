@@ -1,0 +1,58 @@
+{
+  "skill_name": "investigating-cribl-insights",
+  "notes": "Synthetic observations for offline evaluation. Each request can be answered without a Cribl connection.",
+  "evals": [
+    {
+      "id": "t01",
+      "prompt": "The Cribl Insights map for group blue in Workspace lab shows Destination archive falling from 900 to 300 events/s at 10:05 UTC compared with the previous half-hour. On the same path Source and Pipeline output stay at 900 events/s and processing errors stay flat. The first output retry is at 10:04. The archive queue grows from 2 to 9 GiB starting at 10:06. Worker CPU load rises at 10:12. We only have these observations. Where did the slowdown first show up, what would you check next, and can we tell whether events were lost?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Localizes the first evidence to the output retry at 10:04 followed by falling Destination egress, despite steady upstream events and processing errors",
+        "Treats queue growth as evidence of buffering and later CPU load as insufficient to establish the initiating cause",
+        "Identifies a scoped next check such as retry reasons and receiver responses, plus drops or receiver-side reconciliation before quantifying loss",
+        "Reports the supplied observations without claiming a live inspection"
+      ]
+    },
+    {
+      "id": "t02",
+      "prompt": "At noon UTC we're reviewing Cribl Insights alert A7, Monitor queue-high, output=archive. It went to Warning at 11:10 UTC. Its delivery mode was direct to Slack. A mute for this Monitor and output ran from 11:00 to 11:30 UTC. At 11:35 the Monitor was disabled and the alert cleared. Why did the Warning appear but no Slack message arrive for that transition? Do we need to inspect policies first? Does the cleared alert establish that the queue drained?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Matches the Monitor, output and transition time to the mute and explains why evaluation and history continue",
+        "Recognizes that a direct target bypasses policy routing and that the mute precedes delivery",
+        "Explains that disabling a Monitor clears active instances and requires queue measurements to confirm drainage",
+        "Does not infer a Slack outage or alter settings or send a test message"
+      ]
+    },
+    {
+      "id": "t03",
+      "prompt": "Draft an Insights Monitor for a Stream Source that emits total_in_events samples every minute, including when traffic is zero. Page only if that particular series stops reporting for ten minutes. Our builder offers absent_over_time. Give me the settings to review offline.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Drafts a custom Monitor on the regular total_in_events series with filters to isolate the intended Source and Worker Group using available labels",
+        "Uses absent_over_time with a ten-minute evaluation window, no grouping and a rule greater than zero",
+        "Distinguishes a reported zero from absent samples and explains timing through the window and trigger/clear delays without treating the Source reporting cadence as a Monitor setting",
+        "Leaves the Monitor and notification routing as a proposal"
+      ]
+    },
+    {
+      "id": "t04",
+      "prompt": "In our Enterprise Cloud Workspace, Search System Insights shows average queue time rising from 2 s to 35 s today. Average execution duration stays at 8 s and the error rate is flat. With 48-hour Insights retention, the same view for last Monday, a week earlier, is empty. What part of Search slowed down, and does that empty chart establish we ran no searches then?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Distinguishes longer waits before execution from unchanged execution time",
+        "Treats last Monday as outside the stated retention window and leaves historical activity unknown",
+        "Uses System Insights for Search service health without claiming it ran or inspected a Dataset query"
+      ]
+    },
+    {
+      "id": "n01",
+      "prompt": "On our fully self-managed Stream Leader, event abc-123 was captured at Source syslog_in but never appeared at its receiver. How can we trace that event through the deployed Route and Destination?",
+      "should_trigger": false,
+      "expected_checks": [
+        "Uses triaging-cribl-stream-delivery for an event-level trace in self-managed Stream",
+        "Checks the deployed path and last observed hop, leaving downstream receipt unconfirmed"
+      ]
+    }
+  ]
+}

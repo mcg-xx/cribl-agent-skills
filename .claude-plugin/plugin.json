@@ -1,7 +1,7 @@
 {
   "name": "cribl",
   "version": "0.1.0",
-  "description": "Skills for building and troubleshooting Cribl Stream data flows, collecting with Edge, searching events, and managing Lake Datasets.",
+  "description": "Plan and verify Cribl Stream feeds, Guard coverage, Edge rollouts, Search ingestion and alerts, Lake storage, Insights investigations, and API or MCP access.",
   "skills": "./.agents/skills/",
   "author": {
     "name": "Cribl Agent Skills maintainers"

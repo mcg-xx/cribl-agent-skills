@@ -24,7 +24,8 @@
       "should_trigger": true,
       "expected_checks": [
         "Give the catalog by task",
-        "Identify Stream, Edge, Lake, Search and API work"
+        "Identify Stream, Edge, Lake, Search, Insights and API work",
+        "Includes Stream onboarding, direct Search ingestion, Edge rollouts, recurring Search alerts and Guard coverage"
       ]
     },
     {
@@ -32,7 +33,8 @@
       "prompt": "Write a Cribl Search query to count events by host.",
       "should_trigger": false,
       "expected_checks": [
-        "Use querying-cribl-search directly"
+        "Use querying-cribl-search directly",
+        "Provides a grouped count with a Dataset parameter or requests the missing Dataset ID without claiming observed results"
       ]
     },
     {
@@ -40,7 +42,8 @@
       "prompt": "Which skill can help me format a spreadsheet for printing?",
       "should_trigger": false,
       "expected_checks": [
-        "Recognize a spreadsheet-formatting request as outside the Cribl catalog"
+        "Recognize a spreadsheet-formatting request as outside the Cribl catalog",
+        "Does not suggest a Cribl action for spreadsheet formatting"
       ]
     },
     {
@@ -52,6 +55,60 @@
         "Use managing-cribl-lake-datasets to connect lake_out to ops_events and carry the event ID, workspace, group and timestamps forward",
         "Use querying-cribl-search to inspect J9 and the skipped objects, recognize the interval covers the event timestamp, and leave receipt unresolved",
         "Keep diagnosis within read-only scope"
+      ]
+    },
+    {
+      "id": "case-7",
+      "prompt": "Which workflows in this pack should our two responders use? One needs to explain why an alert appeared in Cribl Insights but nobody received the notification. The other needs to trace a single event through the deployed Stream path to its receiver.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Choose investigating-cribl-insights for the alert and notification routing",
+        "Choose triaging-cribl-stream-delivery for the deployed event path and receiver evidence"
+      ]
+    },
+    {
+      "id": "case-8",
+      "prompt": "Which guide handles a Cribl MCP connection that can see ingested application metrics but cannot show Worker health? What evidence should we seek?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Directs MCP access questions to using-cribl-api and distinguishes system metrics from ingested metrics",
+        "Checks tool visibility or permissions without inferring healthy or missing Workers"
+      ]
+    },
+    {
+      "id": "case-9",
+      "prompt": "We want our payments logs available in Cribl. They are in S3 and more arrive every hour. Which skill should we start with? We have not picked where they should live or whether we need another copy.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Clarifies the desired storage, delivery and time scope before choosing a path",
+        "Distinguishes in-place federation, Lake archival and direct Search ingestion, with replay reserved for delivering historical data"
+      ]
+    },
+    {
+      "id": "case-10",
+      "prompt": "Which two guides cover commissioning our new Stream TCP listener and checking whether Guard catches sensitive fields on only the vendor copy?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Chooses onboarding-cribl-stream-data for framing and first receipt",
+        "Chooses validating-cribl-guard for vendor-only coverage and a control on the other path"
+      ]
+    },
+    {
+      "id": "case-11",
+      "prompt": "Which skills cover staging a new Edge Fleet and alerting once an hour when a Cribl Search query over the resulting logs finds failures?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Chooses deploying-cribl-edge-fleets for the staged rollout and scheduling-cribl-searches for the recurring log alert",
+        "Separates collection and receiver evidence from query, trigger or notification evidence"
+      ]
+    },
+    {
+      "id": "case-12",
+      "prompt": "Which guide should we use to promote a Pack of Stream Pipelines and a separate Cribl Search Pack of Dashboards and saved searches? Do both roll out on a Worker Group?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Directs the Stream Pack to deploying-cribl-stream-changes and scopes it to its owning Worker Group",
+        "Recognizes the Search Pack as a separate Search resource and avoids deploying it to Stream"
       ]
     }
   ]

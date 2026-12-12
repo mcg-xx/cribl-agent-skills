@@ -1,9 +1,17 @@
 ---
 name: replaying-cribl-stream-data
-description: Discover archived objects, preview historical events, or run and verify a bounded Cribl Stream Collector replay or backfill. Use when an operator wants to identify or redeliver a historical slice, including reconciling a partial replay.
+description: Discover archived objects, preview or verify a bounded Cribl Stream Collector replay, or reconcile partial backfills and missed stateful Collector runs.
 ---
 
-# Replay archived data with a Stream Collector
+# Replay or recover data with a Stream Collector
+
+## Check a missed recurring pull
+
+For a scheduled REST or Database Collector, identify the Group, Collector, missed interval and job history. Check concurrency, skipped or delayed runs and **Resume missed runs** after a restart. Inspect the saved [Collector state](https://docs.cribl.io/stream/collectors-manage-state/) and the request or query that consumes it. Database state follows the tracking column. REST state depends on the update and merge expressions, which default to the greatest event `_time` when tracking is enabled. Check late arrivals and ties at the boundary.
+
+Compare source IDs with receiver records before proposing recovery. An advanced checkpoint does not prove receipt. Preserve shared state and schedule, and consider overlap with any catch-up job. A diagnosis stops here. A reset or separate recovery run can redeliver records and requires its own scope. [Job schedules](https://docs.cribl.io/stream/collectors-schedule-run/)
+
+## Scope an archive replay
 
 Resolve the Workspace or Leader, Worker Group, Collector ID, archive bucket and prefix, and the requested event window with date and time zone. Match Collector settings to the installed Stream version. For a replay, identify the intended Destination and receiver target, such as a recovery index. For a plan, describe the proposed settings and expected observations. For an inventory, finish with the Discovery result. [Collector run modes](https://docs.cribl.io/stream/collectors-schedule-run/)
 

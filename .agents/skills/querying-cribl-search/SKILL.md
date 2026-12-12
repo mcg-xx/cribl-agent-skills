@@ -1,11 +1,19 @@
 ---
 name: querying-cribl-search
-description: Write or troubleshoot Cribl Search KQL queries against a Dataset, including grouped counts, unexpected empty results, and incomplete search jobs.
+description: Write, review or troubleshoot Cribl Search log KQL, including counts, byte totals, send forwarding, incomplete jobs and queries for Notebooks or Dashboards.
 ---
 
 # Query Cribl Search
 
 Identify the Workspace, Dataset ID, time window and question to answer. Use field names and types from a representative event or the Dataset's Fields view. When working offline, label assumed fields and provide a query the operator can run. Cribl Search has its own KQL operators. Check their syntax for the deployment. [Build a log search](https://docs.cribl.io/search/build-a-search/) · [KQL reference](https://docs.cribl.io/search/language-reference/)
+
+## Inspect the query before running it
+
+Read the complete query and any referenced saved logic before execution. [`send`](https://docs.cribl.io/search/send/) forwards results to Stream or another endpoint, even with `tee=true`. With no target it can still send to the default Group. For read-only analysis, leave the original untouched and use a separate query without forwarding. For example, replace a trailing `| send tee=true group=west` with `| summarize events=count()` when the request is to count the preceding rows. If removing a step would change the intended calculation, reconstruct the read-only question first. A string containing “send” is not an operator.
+
+[`export`](https://docs.cribl.io/search/export/) writes to Lake, a Search Dataset, a metrics Dataset or a lookup. Omitting the destination keyword defaults to Lake. A preview or `tee=true` does not make the operation read-only. Exclude writes from any inspection query. Check the same behavior before [scheduling](../scheduling-cribl-searches/SKILL.md).
+
+For intended forwarding, confirm the authorized data, absolute window, target and downstream fan-out. Check the [Stream receiver path](../triaging-cribl-stream-delivery/SKILL.md) and reconcile IDs before any retry. For [MCP](../using-cribl-api/references/mcp.md), distinguish a job ID and partial pages from a completed result.
 
 ## From a sample to a count
 
@@ -25,6 +33,10 @@ dataset="service_logs" earliest=-1h latest=now
 ```
 
 Each output row represents one service. With two matching events for `billing` and one for `api`, the expected counts are 2 and 1. For a reproducible incident report, capture the actual start and end times used by the job.
+
+For “size,” distinguish event count, payload bytes and stored bytes. Clarify the unit or label the alternatives. With a verified numeric byte field, `| summarize payload_bytes=sum(body_bytes) by host` measures the recorded payload. Check missing values and units. Event count, character length and compressed storage have different meanings.
+
+For a reusable investigation, pair the query, fixed interval, job evidence and open questions in a [Notebook](https://docs.cribl.io/search/notebooks/). For a [Dashboard](https://docs.cribl.io/search/creating-adding-to-dashboards/), define the panel query, input filters, time range and units, then compare one interval with the standalone query. Saving and sharing require their own scope.
 
 ## Explain empty or partial results
 

@@ -1,9 +1,11 @@
 ---
 name: using-cribl-api
-description: Construct or diagnose Cribl REST API requests when the issue involves authentication, server context, resource paths, or updating an existing control-plane object.
+description: Construct or diagnose Cribl REST API requests, choose server context, authenticate, update a control-plane object, or troubleshoot Cribl MCP connection, permissions and tool visibility.
 ---
 
-# Use the Cribl API
+# Use the Cribl API or MCP server
+
+For an MCP request, use the [Cribl MCP reference](references/mcp.md) to check the available tools, caller permissions and evidence each tool can return. For REST, choose the server below. Use the interface the user requested.
 
 Identify the deployment (Cloud, hybrid, or self-managed), product, version, operation, and target resource. Under **Settings > Global > API Reference**, select the server for that resource. The default Leader server can successfully return a response while addressing the wrong scope. The server selector and endpoint schema in the target release determine the method, URL, body and response shape. [API contexts and base URLs](https://docs.cribl.io/cribl-as-code/api/)
 
@@ -14,5 +16,5 @@ Use the documented flow for the deployment. Cloud and hybrid use an API Credenti
 ## Updating an existing control-plane object
 
 1. Confirm the authorized environment, Group or Fleet, and object ID. Read the object from that context and preserve its configuration securely. Separate the item from the response envelope using the endpoint schema.
-2. Build the **complete writable representation**. A control-plane PATCH can remove omitted fields. Preserve existing settings, compare the proposed change against the saved configuration, and check how that endpoint handles redacted secret fields before sending anything. Re-read if the target has changed since inspection. [Control-plane PATCH semantics](https://docs.cribl.io/cribl-as-code/api/)
+2. Record the current revision when available. Build the **complete writable representation**. A control-plane PATCH can remove omitted fields. Preserve existing settings, compare the proposed change against the saved configuration, and check how that endpoint handles redacted secret fields before sending anything. Re-read if the target has changed since inspection. Management-plane PATCH endpoints support partial updates under their own schemas. [PATCH semantics](https://docs.cribl.io/cribl-as-code/api/)
 3. After an authorized write, inspect the HTTP status and response body when available, then read the same object back. If a request times out and the scoped read shows the intended state with the other settings preserved, report the verified saved state and stop. If it differs, reconcile that difference before retrying. For an authorized Worker Group rollout, follow [Deploy Stream changes](../deploying-cribl-stream-changes/SKILL.md).
