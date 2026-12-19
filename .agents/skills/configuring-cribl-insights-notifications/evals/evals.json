@@ -1,0 +1,62 @@
+{
+  "skill_name": "configuring-cribl-insights-notifications",
+  "notes": "Synthetic offline scenarios. Use only the supplied observations as runtime evidence.",
+  "evals": [
+    {
+      "id": "t01",
+      "prompt": "Draft routing for an Insights Monitor set to Route via Notification Policies. Its alert labels include env=prod and severity=CRITICAL or WARNING. A broad non-Final env=prod policy currently sends to email first. Critical should go only to PagerDuty and Warning only to Slack. Keep the fallback for other production alerts.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Puts the two specific env AND severity matches ahead of the broad policy and marks each Final",
+        "Explains that a later Final cannot retract email selected by an earlier match and preserves the intended fallback",
+        "Checks examples for both severities and an unaffected alert without sending or editing"
+      ]
+    },
+    {
+      "id": "t02",
+      "prompt": "Plan an Insights maintenance mute for output=archive only on both Monitors queue and latency, tomorrow from 01:00 to 02:00 UTC. Queue sends directly to Slack. Latency uses policies. There is also a broader active mute on queue. Will our narrower rule allow the other queue outputs to notify?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Proposes a separate rule per Monitor with an explicit UTC date range and matching alert output label, checking the Matched preview",
+        "Explains why either delivery mode is muted while evaluation continues and why a narrower rule cannot undo a broader match",
+        "Keeps changes to the existing mute separate from drafting the new rules"
+      ]
+    },
+    {
+      "id": "t03",
+      "prompt": "In Insights only payments should receive the new email layout. Six teams use the same target and template. The proposed template relies on {{metadata.to}}, but the payments Monitor has no to field. Our operator is an Alerts Editor. Can they change the shared policy as well? Draft only.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Isolates template changes for payments and checks the Monitor metadata recipient and rendered message before sending",
+        "Distinguishes Alerts Editor permissions for templates and Monitors from Admin for policy changes",
+        "Preserves the shared configuration for other teams and does not send a test"
+      ]
+    },
+    {
+      "id": "t04",
+      "prompt": "Our Insights Monitor uses a direct Slack target. Design a policy to group the initial messages for five minutes and send periodic reminders. Can we select team=blue from a tag on the Stream Destination? No live changes.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Explains that a direct Monitor bypasses policies and plans an explicit change to policy mode if approved",
+        "Checks for a real alert label from dimensions or Monitor metadata instead of assuming a Destination tag transfers",
+        "Separates initial grouping and reminders from Monitor trigger delay and checks unaffected routing"
+      ]
+    },
+    {
+      "id": "n01",
+      "prompt": "An Insights alert fired at 11:10 and a matching mute expired at 11:30. Nobody got the direct Slack page at 11:10. What happened? Do not change routing.",
+      "should_trigger": false,
+      "expected_checks": [
+        "Uses investigating-cribl-insights to reconstruct the muted transition without claiming Slack failed"
+      ]
+    },
+    {
+      "id": "n02",
+      "prompt": "Tune the Cribl Insights Monitor threshold for dropped events, leaving all direct recipients and templates intact.",
+      "should_trigger": false,
+      "expected_checks": [
+        "Uses configuring-cribl-insights-monitors for detection settings and preserves recipients"
+      ]
+    }
+  ]
+}

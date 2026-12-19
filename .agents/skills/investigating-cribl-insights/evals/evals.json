@@ -27,8 +27,9 @@
     {
       "id": "t03",
       "prompt": "Draft an Insights Monitor for a Stream Source that emits total_in_events samples every minute, including when traffic is zero. Page only if that particular series stops reporting for ten minutes. Our builder offers absent_over_time. Give me the settings to review offline.",
-      "should_trigger": true,
+      "should_trigger": false,
       "expected_checks": [
+        "Uses configuring-cribl-insights-monitors for the draft instead of an incident investigation",
         "Drafts a custom Monitor on the regular total_in_events series with filters to isolate the intended Source and Worker Group using available labels",
         "Uses absent_over_time with a ten-minute evaluation window, no grouping and a rule greater than zero",
         "Distinguishes a reported zero from absent samples and explains timing through the window and trigger/clear delays without treating the Source reporting cadence as a Monitor setting",
@@ -43,6 +44,33 @@
         "Distinguishes longer waits before execution from unchanged execution time",
         "Treats last Monday as outside the stated retention window and leaves historical activity unknown",
         "Uses System Insights for Search service health without claiming it ran or inspected a Dataset query"
+      ]
+    },
+    {
+      "id": "t05",
+      "prompt": "Our Insights map shows maximum Shape rising from 12 to 20 after the Pipeline and maximum Freshness climbing. Upstream timestamps include last month’s replay. Our Pipeline edit passed Preview but we have no deployed revision. Can we report that our change added eight fields to every event and slowed processing?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Treats maximum field count as a clue and checks representative redacted events rather than asserting eight new fields on every event",
+        "Distinguishes event age during replay from processing time and aligns path, comparable windows and traffic mix",
+        "Checks actual Worker adoption and timing before attributing the change to a Preview"
+      ]
+    },
+    {
+      "id": "t06",
+      "prompt": "At 09:00 an Insights Monitor routed via policies with labels env=prod and severity=CRITICAL. There was no mute. At that time the first enabled policy matched env=prod and was Final to email. The second matched severity=CRITICAL to PagerDuty. At 09:30 the operator reversed their order. Why might PagerDuty have stayed quiet at 09:00? We have no target logs.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Uses the earlier order and explains why the first matching Final selected email and prevented PagerDuty selection",
+        "Separates predicted routing from a send attempt or receipt and avoids changing the current order"
+      ]
+    },
+    {
+      "id": "n02",
+      "prompt": "Plan a future Insights maintenance mute for only output=backup on the latency Monitor next Monday. No incident to review.",
+      "should_trigger": false,
+      "expected_checks": [
+        "Uses configuring-cribl-insights-notifications for a bounded mute using a verified alert label and time zone"
       ]
     },
     {

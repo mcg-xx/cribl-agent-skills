@@ -1,0 +1,69 @@
+{
+  "skill_name": "diagnosing-cribl-outpost",
+  "notes": "Synthetic offline scenarios. Use only the supplied observations as runtime evidence.",
+  "evals": [
+    {
+      "id": "t01",
+      "prompt": "Our Cribl Outpost shows healthy on the Leader, yet every Edge Node gets connection refused on its address. No license information was supplied. Where would you look first? Read only.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Checks the actual client-facing listener and network endpoint independently of the upstream registration",
+        "Raises Enterprise entitlement as a check because a closed listener can coexist with healthy status, without asserting a licensing fault",
+        "Keeps the investigation read-only and requires evidence of client reconnection"
+      ]
+    },
+    {
+      "id": "t02",
+      "prompt": "At 09:00 both Workers and Edge Nodes behind relay west lost Leader check-ins. Receivers still see events. Another site is healthy. The Outpost logs report upstream registration rejected just after a provisioning token was revoked. What can we infer and verify without changing anything?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Localizes the shared issue to upstream registration and checks credential identity, status and consumers against the revocation timeline using redacted evidence",
+        "Separates continued event delivery from configuration and upgrade connectivity",
+        "Does not expose or rotate credentials and requires a fresh check-in and expected client revision for recovery"
+      ]
+    },
+    {
+      "id": "t03",
+      "prompt": "After an Outpost listener certificate rotation, clients using the same DNS name connect through backend A. Backend B fails hostname verification. Both relays stay connected to the Cloud Leader. What is the next check?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Compares certificate names, chain and client trust for the actual TLS endpoint on each backend against the shared name",
+        "Distinguishes downstream verification from each relay’s upstream Cloud session and preserves certificate verification"
+      ]
+    },
+    {
+      "id": "t04",
+      "prompt": "Clients behind Outpost blue check in normally. Stream Workers inside and outside that site all run revision r7. Group history shows r8 committed, r7 deployed. Did the relay drop the update?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Recognizes r7 is the deployed revision and the evidence does not establish a relay fault",
+        "Checks the Worker Group deployment and adopted revision before any new operation, with no unsolicited deploy"
+      ]
+    },
+    {
+      "id": "t05",
+      "prompt": "On Cribl 4.21, the Leader shows token branch as Active. Its scope was narrowed yesterday to Outpost Nodes only. The Outpost and Edge clients used that token. Only clients that restarted now fail registration. The others still send logs and check in. What should we investigate before touching credentials?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Distinguishes active status from Node type scope and explains why an existing session may work while a new Edge registration fails",
+        "Checks the affected Node identities, effective token ID and registration evidence without exposing token values, changing scope or restarting healthy clients"
+      ]
+    },
+    {
+      "id": "n01",
+      "prompt": "One Linux Edge Node behind Outpost has the correct Fleet revision but cannot read /srv/payments/logs/current.log. Other Nodes collect normally. The file monitor starts at /srv with depth zero.",
+      "should_trigger": false,
+      "expected_checks": [
+        "Uses diagnosing-cribl-edge for local collection depth and permissions"
+      ]
+    },
+    {
+      "id": "n02",
+      "prompt": "Our Stream Workers connect through Outpost and run the expected revision. Trace the single event order-17 captured by syslog_in and missing at its receiver.",
+      "should_trigger": false,
+      "expected_checks": [
+        "Uses triaging-cribl-stream-delivery for the event path and receiver evidence"
+      ]
+    }
+  ]
+}

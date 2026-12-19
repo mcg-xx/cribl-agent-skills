@@ -1,7 +1,7 @@
 {
   "name": "cribl",
-  "version": "0.1.0",
-  "description": "Plan and verify Cribl Stream feeds, Guard coverage, Edge rollouts, Search ingestion and alerts, Lake storage, Insights investigations, and API or MCP access.",
+  "version": "0.3.0",
+  "description": "Plan and verify Cribl Stream feeds, Guard coverage, Edge and Outpost deployments, Search ingestion and alerts, Lake storage, Insights setup, monitoring and incident investigations, and API or MCP access.",
   "skills": "./.agents/skills/",
   "author": {
     "name": "Cribl Agent Skills maintainers"

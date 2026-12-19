@@ -20,12 +20,18 @@ Identify the observable result the user wants. For “make these logs available 
 | Identify archived objects, replay a bounded interval, or reconcile a missed Stream Collector run | [Replay Stream data](../replaying-cribl-stream-data/SKILL.md) |
 | Enroll Edge Nodes, choose Fleet mappings or stage collection across hosts | [Roll out Edge Fleets](../deploying-cribl-edge-fleets/SKILL.md) |
 | Diagnose collection or Fleet configuration on an Edge Node | [Diagnose Edge](../diagnosing-cribl-edge/SKILL.md) |
+| Size a site, deploy a Cribl Outpost or switch Edge Nodes or Stream Workers to a relay | [Design and deploy Outpost](../deploying-cribl-outpost/SKILL.md) |
+| Localize a failed check-in, listener or configuration update through an Outpost | [Diagnose Outpost](../diagnosing-cribl-outpost/SKILL.md) |
+| Move, restart or upgrade existing Outposts, rotate a listener certificate or clean up stale records | [Maintain Outpost](../managing-cribl-outpost/SKILL.md) |
 | Query an external store in place and verify its Dataset against a known object | [Connect a federated Search Dataset](../connecting-cribl-search-datasets/SKILL.md) |
 | Store incoming logs through a Search Source, Datatype and Log Dataset rules | [Ingest directly into Search](../ingesting-cribl-search-data/SKILL.md) |
 | Write or troubleshoot KQL, including forwarding or exporting results | [Query with Search](../querying-cribl-search/SKILL.md) |
 | Run a recurring log search and notify a target on matching results | [Schedule Search alerts](../scheduling-cribl-searches/SKILL.md) |
 | Choose a Lake Dataset or Storage Location, change retention, or check Stream or Direct Access ingestion | [Manage Lake Datasets](../managing-cribl-lake-datasets/SKILL.md) |
-| Interpret a Cribl Insights dashboard, flow-map change or alert, or draft an Insights Monitor | [Investigate with Cribl Insights](../investigating-cribl-insights/SKILL.md) |
+| Enable Cribl Insights, review Workspace retention or scope team access | [Enable Insights](../enabling-cribl-insights/SKILL.md) |
+| Create or tune an Insights Monitor, scope a metric or detect a missing series | [Configure Insights Monitors](../configuring-cribl-insights-monitors/SKILL.md) |
+| Set Insights targets, templates, policies, grouping or maintenance mutes | [Configure Insights notifications](../configuring-cribl-insights-notifications/SKILL.md) |
+| Explain a dashboard, data-flow change, alert transition or missing Insights notification | [Investigate with Cribl Insights](../investigating-cribl-insights/SKILL.md) |
 | Select an API server, authenticate, scope a resource request or diagnose Cribl MCP access | [Use the Cribl API or MCP](../using-cribl-api/SKILL.md) |
 
 A deployment might be a later step in wiring a Destination, but a request for a design authorizes a design. For uncovered Cribl tasks, consult the relevant product and version in the [Cribl documentation](https://docs.cribl.io/).
@@ -38,7 +44,9 @@ For platform administration, check [identity and access management](https://docs
 
 For existing S3 objects, use federation to search them where they sit. To deliver a historical slice to a recovery index, plan a bounded Collector replay. To archive incoming events under a retention policy, start with Lake. To parse arriving logs into Search Log Datasets, start with direct Search ingestion. To forward selected query results to Stream, check the query’s `send` target, the receiving Source and downstream copies. Keep a request for analysis read-only.
 
-For alerts, identify what is being evaluated. A scheduled log query, an ingested metric in [Search Monitors](https://docs.cribl.io/search/monitors/) and a platform-health signal in Insights have different triggers and histories.
+For alerts, identify what is being evaluated. A scheduled log query, an ingested metric in [Search Monitors](https://docs.cribl.io/search/monitors/) and a platform-health signal in Insights have different triggers and histories. For “why was Slack silent?” start with the actual transition. For “send future warnings to Slack” choose notification configuration. A request to change the firing threshold belongs to Monitor configuration.
+
+For Outpost, distinguish client management from event delivery. If a site loses check-ins while events still arrive, examine both control connections through the relay. If one connected Edge host stops reading a file, check that host. For a missing event on a running Stream path, trace it to the receiver even when the Workers use Outpost.
 
 ## Worked handoff from Stream to Lake
 

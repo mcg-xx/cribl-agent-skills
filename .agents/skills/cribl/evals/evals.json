@@ -24,7 +24,7 @@
       "should_trigger": true,
       "expected_checks": [
         "Give the catalog by task",
-        "Identify Stream, Edge, Lake, Search, Insights and API work",
+        "Identify Stream, Edge, Outpost, Lake, Search, Insights and API work",
         "Includes Stream onboarding, direct Search ingestion, Edge rollouts, recurring Search alerts and Guard coverage"
       ]
     },
@@ -62,7 +62,7 @@
       "prompt": "Which workflows in this pack should our two responders use? One needs to explain why an alert appeared in Cribl Insights but nobody received the notification. The other needs to trace a single event through the deployed Stream path to its receiver.",
       "should_trigger": true,
       "expected_checks": [
-        "Choose investigating-cribl-insights for the alert and notification routing",
+        "Choose investigating-cribl-insights to reconstruct the alert transition and missing notification",
         "Choose triaging-cribl-stream-delivery for the deployed event path and receiver evidence"
       ]
     },
@@ -109,6 +109,34 @@
       "expected_checks": [
         "Directs the Stream Pack to deploying-cribl-stream-changes and scopes it to its owning Worker Group",
         "Recognizes the Search Pack as a separate Search resource and avoids deploying it to Stream"
+      ]
+    },
+    {
+      "id": "case-13",
+      "prompt": "Which workflows would we use to activate Cribl Insights in a second Workspace, detect a silent Stream Source, then route critical alerts to PagerDuty and suppress one instance during maintenance?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Chooses enabling-cribl-insights for Workspace eligibility, tier and access",
+        "Chooses configuring-cribl-insights-monitors for the silent series and configuring-cribl-insights-notifications for policy delivery and muting",
+        "Distinguishes the plan from activation, a saved Monitor or a delivered page"
+      ]
+    },
+    {
+      "id": "case-14",
+      "prompt": "Which skills should our team use to size and deploy Outpost for a branch, diagnose a later site-wide loss of check-ins while events keep flowing, and plan an Outpost Group upgrade?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Chooses deploying-cribl-outpost for design and rollout, diagnosing-cribl-outpost for check-ins and managing-cribl-outpost for upgrades",
+        "Distinguishes control connectivity from receiver traffic"
+      ]
+    },
+    {
+      "id": "case-15",
+      "prompt": "Both teams use Outpost. Which guide covers one connected Edge host missing a local file, and which one traces a specific Stream event last seen at the Source? The relay works.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Uses diagnosing-cribl-edge for local collection and triaging-cribl-stream-delivery for tracing an event",
+        "Does not assume Outpost forwards either event"
       ]
     }
   ]

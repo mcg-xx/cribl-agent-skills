@@ -19,8 +19,17 @@ def local_links(page):
 
 
 class SkillCatalogTest(unittest.TestCase):
+    def test_readme_links_to_every_skill(self):
+        links = set(local_links(ROOT / "README.md"))
+        for path in links:
+            with self.subTest(path=path):
+                self.assertTrue(path.is_file())
+        self.assertEqual({path for path in links if path.name == "SKILL.md"},
+                         set(PACK.glob("*/SKILL.md")))
+
     def test_plugin_and_router_expose_the_pack(self):
         manifest = json.loads((ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["version"], (ROOT / "VERSION").read_text(encoding="utf-8").strip())
         self.assertEqual((ROOT / manifest["skills"]).resolve(), PACK)
         expected = set(PACK.glob("*/SKILL.md")) - {ROUTER}
         linked = {path for path in local_links(ROUTER) if path.name == "SKILL.md"}

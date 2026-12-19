@@ -1,0 +1,61 @@
+{
+  "skill_name": "managing-cribl-outpost",
+  "notes": "Synthetic offline scenarios. Use only the supplied observations as runtime evidence.",
+  "evals": [
+    {
+      "id": "t01",
+      "prompt": "We have four existing Outposts in one Group, including one offline. We want only op1 to pilot the current Leader release. Can we set the Group target and then change it to None to roll back? Plan only.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Explains Group-wide scope, including a disconnected member upgrading on its next connection if the target is active",
+        "Isolates the pilot in a reviewed compatible Group or defers, then checks the actual running version and client reconnections",
+        "Explains that None disables automatic upgrade and cannot downgrade op1 or guarantee recovery"
+      ]
+    },
+    {
+      "id": "t02",
+      "prompt": "We are reviewing a move of an Outpost running 4.15 from default_outpost to a Group whose target is the current Leader version. The host sets CRIBL_DIST_LEADER_URL. We are authorized only to plan a Group move. What could block it or make it risky?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Checks the pre-4.16 upgrade prerequisite and distributed environment override that can block Move To",
+        "Flags temporary disconnection, destination listener and trust differences and the automatic upgrade risk from its target",
+        "Does not change environment variables or perform an upgrade or move without authorization"
+      ]
+    },
+    {
+      "id": "t03",
+      "prompt": "Plan an issuer change for the expiring client-facing TLS certificate in our live Outpost Group on 4.21. Edge and Stream clients trust only the old CA. Both relays are in the same Group. The upstream Leader certificate is unchanged.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Scopes the client-facing listener to the Group and keeps the separate upstream TLS session intact",
+        "Stages overlapping trust and verifies service names, chain and client handshakes before retiring old trust",
+        "Accounts for a Group-wide deployment affecting both relays and preserves a recovery path with explicit rollout checks"
+      ]
+    },
+    {
+      "id": "t04",
+      "prompt": "An operator selected two connected Outposts and one disconnected entry and proposes Delete Disconnected to retire all three Linux services. What will that do? We want advice only.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Explains that only disconnected tracking records are eligible and deletion does not uninstall services or remove connected relays",
+        "Checks scope and current status before any cleanup and performs no deletion or restart"
+      ]
+    },
+    {
+      "id": "n01",
+      "prompt": "Both Outposts stayed connected to the Leader, but clients started failing the TLS handshake after yesterday’s certificate change. Help isolate this failure before we plan any further work.",
+      "should_trigger": false,
+      "expected_checks": [
+        "Uses diagnosing-cribl-outpost and checks the client-facing TLS path"
+      ]
+    },
+    {
+      "id": "n02",
+      "prompt": "Prepare a first Outpost installation in a new branch and switch two pilot Workers off the direct Leader endpoint.",
+      "should_trigger": false,
+      "expected_checks": [
+        "Uses deploying-cribl-outpost for the new site and bounded client migration"
+      ]
+    }
+  ]
+}

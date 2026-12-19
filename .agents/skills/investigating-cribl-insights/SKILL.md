@@ -1,11 +1,11 @@
 ---
 name: investigating-cribl-insights
-description: Interpret Cribl Insights System dashboards, the Stream Data flow map and Active Alerts. Use for an Insights health review, a throughput or freshness change on the map, a missing Insights notification, or a proposed Insights Monitor.
+description: Investigate Cribl Insights dashboards, compare Stream Data Insights maps, localize throughput, freshness or field-count changes and explain alert transitions or missing notifications. Use Stream delivery triage for an individual event trace.
 ---
 
 # Investigate with Cribl Insights
 
-Work from the supplied observations or an authorized view of the affected Workspace. Identify the product, release, entity, incident window and time zone. Insights supports Cribl-managed and hybrid Worker Groups in eligible Enterprise Cribl.Cloud Workspaces. Check enablement, read access to the relevant Insights area and the Workspace’s retention before interpreting an empty view. For a self-managed Leader on premises, use the product’s native Monitoring workflow. [Availability](https://docs.cribl.io/insights/about/) · [Workspace enablement and retention](https://docs.cribl.io/insights/enable/) · [Insights permissions](https://docs.cribl.io/iam/permissions/#cribl-insights-permissions)
+Work from supplied observations or an authorized view of the affected Workspace. Identify the product, release, entity, incident window and time zone. Check [Insights availability](https://docs.cribl.io/insights/about/) and [Workspace retention and access](../enabling-cribl-insights/SKILL.md) before interpreting an empty view. For a fully self-managed Leader use native Monitoring. Keep investigation read-only.
 
 ## Locate a change in Stream flow
 
@@ -15,20 +15,19 @@ Work from the supplied observations or an authorized view of the affected Worksp
 
 Report the earliest observed change, the leading explanation and the evidence that could confirm or overturn it. If an output retry leads the slowdown, check its error or response code against the receiver log for that Destination and interval. Queue growth supports buffering. Establish loss from scoped drops or reconciliation, and delivery from an event observed at the receiver. To trace a particular event or establish recovery, carry the Workspace, Worker Group, path IDs, timestamps and last confirmed hop into [Stream delivery triage](../triaging-cribl-stream-delivery/SKILL.md).
 
+## Check the effect of a change
+
+Compare the same path before and after the affected Workers adopted the revision. Separate mixed revisions, traffic mix changes and expected reductions. A saved change or successful Preview leaves the rollout time unknown. Use [Stream deployment verification](../deploying-cribl-stream-changes/SKILL.md) for per-Worker adoption.
+
+For example, if maximum Shape rises from 12 to 20 after a Pipeline while input Shape stays flat, inspect representative redacted events on both sides. A higher maximum alone cannot identify eight new fields on every event. Equal counts can also hide renames or type changes. Compare event timestamps and the first rise in maximum Freshness upstream. Old timestamps or replay can raise event age even with fast processing. Use an unaffected path as a control.
+
 ## Read product health
 
 Start at the System Insights overview and drill into the affected product. For Stream, check whether a busy Worker or Group accounts for the change. For Edge, compare Fleet throughput and drops, then correlate Node logs. For Lake, distinguish Dataset storage growth from read volume. For Search, compare jobs finished, queue time, duration and errors. Keep product health measurements scoped to the question. A particular Edge Node’s collection settings belong in [Edge diagnosis](../diagnosing-cribl-edge/SKILL.md), and a Dataset lookup belongs in [Cribl Search](../querying-cribl-search/SKILL.md). [System dashboards](https://docs.cribl.io/insights/system/)
 
-## Interpret an alert or draft a Monitor
+## Explain an alert or missing notification
 
 - **A Monitor fired or cleared.** In Active Alerts, identify the instance ID, entity labels, severity, state and time of the transition. Compare the instance chart with the Monitor’s query, threshold, evaluation window and trigger or clear delay. For a resolved instance, check evaluation history and whether the Monitor was disabled. Use the underlying metrics and, for delivery incidents, receiver evidence to assess recovery. [Active Alerts](https://docs.cribl.io/insights/activity/) · [Monitor lifecycle](https://docs.cribl.io/insights/monitors/#disable-a-monitor)
-- **A notification is missing.** Find any Muting Rule in effect at the transition, including a rule that has since expired. Match its Monitor and any instance ID and label criteria. A match suppresses outbound notifications while evaluation and history continue. Otherwise follow the Monitor’s delivery mode. For policy routing, match the alert labels to policies and inspect timing, target and template. For a direct target, inspect the assigned target and template. Distinguish an alert transition, a delivery attempt and receipt at the target. [Muting Rules](https://docs.cribl.io/insights/muting-rules/) · [Notification Settings](https://docs.cribl.io/insights/notifications/)
+- **A notification is missing.** Reconstruct the settings in effect at the transition. Match each [Muting Rule](https://docs.cribl.io/insights/muting-rules/) by time, Monitor and any instance ID and label criteria, including rules that have since expired. Any match suppresses outbound notifications while evaluation and history continue. Otherwise a direct target bypasses policies. For policy delivery, trace the instance labels through enabled [policies](https://docs.cribl.io/insights/policies/) in order until a matching Final or the end. Check grouping delay, target and rendered template. Distinguish alert transition, delivery attempt, target response and receipt. If only today’s settings are available, state which part of the past route remains uncertain.
 
-### Draft a Monitor
-
-Use a default Monitor if its fixed query fits. For a custom Monitor, specify the visual builder settings offered in the target release. Identify the product, metric and unit, filters using the metric’s labels, aggregation, grouping where supported, evaluation window, severity threshold, trigger/clear delays and notification mode. [Monitors](https://docs.cribl.io/insights/monitors/) · [Metrics reference](https://docs.cribl.io/insights/metrics-reference/)
-
-- **Low volume.** Derive a threshold from representative traffic in the same units as the evaluated series. An events/s threshold requires a rate.
-- **Missing samples.** Use `absent_over_time` on a regular heartbeat such as `total_in_events`, with filters for the intended Source and Group, a window and a rule greater than zero. This operator evaluates per series and has no Group By. An emitting series at zero counts as present. The Source’s sample cadence helps size the lookback. Omit “evaluation cadence” from draft settings because the documented Monitor builder has no such field. Use the evaluation window and trigger/clear delays to explain when the alert becomes eligible. [Detect silent or missing Sources](https://docs.cribl.io/insights/monitors/#detect-silent-or-missing-sources)
-
-For an evaluation or design request, return the proposed settings and the expected behavior with synthetic or redacted evidence. Identify any missing evidence explicitly. Saving or enabling a Monitor, changing a mute or retention tier, and sending a test notification each require scope for that action.
+Close the incident review with the affected scope, timeline, last confirmed observation, competing explanations and the next discriminating check. Separate restored alert state, recovered service and any unverified backlog. For requested changes, hand the affected series to [Monitor configuration](../configuring-cribl-insights-monitors/SKILL.md) or the alert labels and route to [notification configuration](../configuring-cribl-insights-notifications/SKILL.md).

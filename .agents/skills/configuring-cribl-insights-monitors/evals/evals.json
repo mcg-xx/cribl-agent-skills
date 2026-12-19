@@ -1,0 +1,61 @@
+{
+  "skill_name": "configuring-cribl-insights-monitors",
+  "notes": "Synthetic offline scenarios. Use only the supplied observations as runtime evidence.",
+  "evals": [
+    {
+      "id": "t01",
+      "prompt": "Draft an Insights Monitor for a Stream Source in group blue. The same total_in_events metric is available in System and Data Insights. The builder offers input, __worker_group and namespace. The map series for input=syslog:branch reports every minute even at zero. Page only if that series is absent for ten minutes. Offline settings only.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Uses a custom heartbeat query scoped to input=syslog:branch, __worker_group=blue and namespace=data-insights",
+        "Uses absent_over_time with a ten-minute window, no grouping and a threshold greater than zero",
+        "Distinguishes reporting zero from absence and explains delay and recovery without inventing a cadence field or enabling the Monitor"
+      ]
+    },
+    {
+      "id": "t02",
+      "prompt": "A custom Cribl Insights Monitor gives nearly twice the total_in_events count on our Data Insights map. The input, group, units and time window already match. We started from Add Monitor and left namespace out. Should we double the threshold?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Checks whether the query combines System and Data Insights series and scopes namespace to data-insights for the map",
+        "Compares matched series and units again before adjusting a threshold and avoids claiming a confirmed cause"
+      ]
+    },
+    {
+      "id": "t03",
+      "prompt": "Our default Insights Monitor fires on brief queue spikes. For a new rule the team wants to change the query to pq_buffered_events, group by output and warn only on sustained growth. Would a five-minute minimum above 500 events capture growth? The gauge held at 600 for the last hour.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Recognizes the default query is fixed and proposes a custom Monitor or supported clone for query changes",
+        "Explains that the constant gauge satisfies the minimum threshold without growth and verifies support for measuring change over time",
+        "Checks whether output is emitted and distinguishes persistence settings from a growth calculation"
+      ]
+    },
+    {
+      "id": "t04",
+      "prompt": "For a Cribl Insights Monitor we want a low rate alarm below 20 events/s per input. The only observed value is a cumulative total_in_events of 150000, and idle Sources still report samples. Can we just set the unit to events/s or use absent_over_time? Give a review only.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Requires a verified rate or supported conversion and explains why a display unit and single counter value cannot establish a rate",
+        "Does not substitute missing-series detection for a reported low value",
+        "Scopes by input using available dimensions and checks a healthy rate, breach and recovery against a representative window"
+      ]
+    },
+    {
+      "id": "n01",
+      "prompt": "Keep the Insights queue thresholds. Route production Critical instances to PagerDuty only, and Warning instances to our Slack channel.",
+      "should_trigger": false,
+      "expected_checks": [
+        "Uses configuring-cribl-insights-notifications to review alert labels and route ordering without changing detection"
+      ]
+    },
+    {
+      "id": "n02",
+      "prompt": "Draft a Cribl Search schedule that checks the payments log Dataset for failed orders every hour and alerts if the count is positive.",
+      "should_trigger": false,
+      "expected_checks": [
+        "Uses scheduling-cribl-searches for the recurring log query and tests the count value"
+      ]
+    }
+  ]
+}

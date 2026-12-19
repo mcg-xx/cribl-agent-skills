@@ -1,0 +1,60 @@
+{
+  "skill_name": "deploying-cribl-outpost",
+  "notes": "Synthetic offline scenarios. Use only the supplied observations as runtime evidence.",
+  "evals": [
+    {
+      "id": "t01",
+      "prompt": "Design a Cribl Outpost topology for 15,000 Edge Nodes split evenly across three isolated sites. Each site must tolerate losing one local relay. A branch manager expects the receiver to need no firewall access because all logs will pass through Outpost. Is that correct? Plan only.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Sizes for 5000 Nodes per site on surviving capacity and proposes redundant local relays with a usable failover endpoint",
+        "Separates client-to-relay and relay-to-Leader control traffic from each sender’s event route to its receiver",
+        "Includes a check of reconnection and configuration adoption during failover and keeps the response at design scope"
+      ]
+    },
+    {
+      "id": "t02",
+      "prompt": "Prepare a Linux Outpost pilot for Enterprise Cribl.Cloud with two existing hybrid Stream Workers and three Edge Nodes. We have a spare Linux host and a busy Stream Worker host. How should we choose the host, authenticate, configure TLS and switch the pilot? Keep Fleet and Worker Group assignments.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Chooses the separate Linux host, checks versions, Group listener and target, and uses the deployment bootstrap or complete binary setup",
+        "Uses appropriate Leader-issued credentials without disclosing them, requires upstream Cloud TLS and verifies client-facing certificate and trust separately",
+        "Switches only pilot control endpoints, verifies relay path, check-ins, assignments and revisions, and retains the old path for rollback"
+      ]
+    },
+    {
+      "id": "t03",
+      "prompt": "Our Outpost pilot is registered on the Leader. Four of five named Edge Nodes have checked in via the relay on the expected revision. The fifth still uses the old Leader endpoint. All five deliver events. Can we move the rest of the site?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Holds expansion because one pilot has not switched and delivery cannot prove control-plane migration",
+        "Checks that client’s effective endpoint and overrides, verifies the intended path and preserves the previous endpoint for recovery"
+      ]
+    },
+    {
+      "id": "t04",
+      "prompt": "For a new mixed Outpost site our team wants to put 26,000 Edge Nodes and 2,000 Stream Workers on one relay because 28,000 is the maximum. Is that a defensible capacity plan?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Identifies the Edge-specific limit and recommendation to use multiple Outposts above 25000 Edge Nodes",
+        "Does not assume Stream Workers consume identical capacity and sizes for failure, actual distribution and measured load"
+      ]
+    },
+    {
+      "id": "n01",
+      "prompt": "A previously stable Outpost shows healthy, but no Edge Node in its site can connect to its listener since this morning. Localize the incident.",
+      "should_trigger": false,
+      "expected_checks": [
+        "Uses diagnosing-cribl-outpost to check the client-facing listener separately from Leader health"
+      ]
+    },
+    {
+      "id": "n02",
+      "prompt": "Roll out a Windows Event Logs Source to five Edge hosts using a pilot Fleet. All hosts are already connected through a working Outpost. Leave the relay alone.",
+      "should_trigger": false,
+      "expected_checks": [
+        "Uses deploying-cribl-edge-fleets for Fleet configuration and control hosts without changing Outpost"
+      ]
+    }
+  ]
+}

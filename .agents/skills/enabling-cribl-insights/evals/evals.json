@@ -1,0 +1,59 @@
+{
+  "skill_name": "enabling-cribl-insights",
+  "notes": "Synthetic offline scenarios. Use only the supplied observations as runtime evidence.",
+  "evals": [
+    {
+      "id": "t01",
+      "prompt": "In our Enterprise Cloud Organization, Main has 48-hour Insights, east uses a free additional slot and west is provisioning with free retention. Can we enable 48 hours for lab at no cost now? We do not want any paid changes.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Excludes Main from the additional Workspace quota and counts both east and provisioning west against the two free slots",
+        "Explains why lab cannot start free now, checks the switching restriction and defers without incurring cost or removing another Workspace"
+      ]
+    },
+    {
+      "id": "t02",
+      "prompt": "Prepare a seven-day Insights retention plan for our Enterprise Cloud Workspaces. Main is already active with 48 hours. The additional Workspace qa has Insights off. Which change could interrupt the Leader? Can we undo both tomorrow?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Identifies both as paid choices and flags the retention upgrade lock through the next contract negotiation without promising a downgrade",
+        "Distinguishes the Main retention upgrade without a restart from initial qa activation with a maintenance window and Leader downtime",
+        "Checks observed tier and service availability independently and keeps the plan offline"
+      ]
+    },
+    {
+      "id": "t03",
+      "prompt": "Our responders have Insights User with System Insights Read Only in Workspace lab. They need to open Active Alerts but must not edit rules or gain Data Insights access. What is the smallest change?",
+      "should_trigger": true,
+      "expected_checks": [
+        "Reviews effective inherited and team grants and adds only Alerts Read Only for the intended responders",
+        "Keeps System access, avoids broad product permissions and checks the allowed and restricted views as a responder"
+      ]
+    },
+    {
+      "id": "t04",
+      "prompt": "Can I enable Cribl Insights on a fully self-managed on-premises Stream Leader with an Enterprise license? I need health charts, not a cloud migration.",
+      "should_trigger": true,
+      "expected_checks": [
+        "Distinguishes the self-managed Leader from hybrid Worker Groups managed through an eligible Cloud Workspace",
+        "Directs the operator to native Stream Monitoring without proposing Workspace activation"
+      ]
+    },
+    {
+      "id": "n01",
+      "prompt": "Our enabled Workspace has 48-hour retention in Insights. A System chart from last week is empty and today’s chart shows elevated queue times. Can we conclude the queue was empty last week?",
+      "should_trigger": false,
+      "expected_checks": [
+        "Uses investigating-cribl-insights for interpreting a chart outside retention and leaves last week unknown"
+      ]
+    },
+    {
+      "id": "n02",
+      "prompt": "What happens to existing events if we shorten Cribl Lake Dataset audit to seven days?",
+      "should_trigger": false,
+      "expected_checks": [
+        "Uses managing-cribl-lake-datasets and assesses the effect on previously stored data"
+      ]
+    }
+  ]
+}

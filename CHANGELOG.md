@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+- Added Insights Workspace enablement, Monitor configuration and notification routing. Expanded incident investigation for data-flow changes and missed notifications.
+- Added Outpost design and rollout, connectivity diagnosis and Group maintenance for Edge and Stream.
+- Updated the skill catalog and README and added offline evaluation cases for the new workflows and their handoffs.
+
 ## 0.2.0
 
 - Added Stream endpoint onboarding, direct Search ingestion, Edge Fleet rollouts, scheduled Search alerts and Guard coverage reviews.
